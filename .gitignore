@@ -1,0 +1,7 @@
+.work/
+.vercel/
+__pycache__/
+.DS_Store
+.env*
+audio/calls/
+results.html

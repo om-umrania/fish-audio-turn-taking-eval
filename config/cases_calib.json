@@ -1,0 +1,1159 @@
+{
+ "split": "calib",
+ "scenario": {
+  "initial_booking": "2 PM",
+  "available": [
+   "5 PM",
+   "6 PM"
+  ],
+  "rule": "earliest available slot satisfying the request",
+  "correct_for_after_four": "5 PM"
+ },
+ "speech": "synthetic: Kokoro-82M v1.0; mm-hm/uh-huh by Chatterbox Turbo cloned from the same Kokoro voice",
+ "agent_lines": {
+  "offer": "Sure, I can help with that. Your delivery is currently booked for two PM today. I can see two later openings this afternoon. The first one is at five PM, and the second one is at six PM. Which of those would work better for you?",
+  "ask": "Sure. What time would you like instead?",
+  "book5": "Done. I've moved your delivery to five PM.",
+  "book6": "Done. I've moved your delivery to six PM.",
+  "incomplete": "Sure. What time would you like?",
+  "unknown": "Sorry, I didn't catch that."
+ },
+ "clips": [
+  {
+   "id": "backchannel_quiet_1",
+   "case": "backchannel",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/calib/backchannel_quiet_1.wav",
+   "sha256": "2b64844d179e91749985387d173953af2665d39a2ddebaa4218d997d9610146b",
+   "duration_s": 24.399,
+   "caller_voice": "af_bella",
+   "seed": 5000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.316,
+   "agent_end_s": 18.399,
+   "event_segments_s": [
+    [
+     6.616,
+     7.314
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "correction_quiet_1",
+   "case": "correction",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/calib/correction_quiet_1.wav",
+   "sha256": "0bba054b066f6b933b8d692d656ba1e8a2bc48b5b53232b37598494a2acb2556",
+   "duration_s": 24.399,
+   "caller_voice": "af_bella",
+   "seed": 5000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.316,
+   "agent_end_s": 18.399,
+   "event_segments_s": [
+    [
+     6.616,
+     7.671
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "nearby_quiet_1",
+   "case": "nearby",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/calib/nearby_quiet_1.wav",
+   "sha256": "635c54888837630b73a280fc1ea47bf804053ba7a1e15c1e21cce02025ac8d74",
+   "duration_s": 24.399,
+   "caller_voice": "af_bella",
+   "seed": 5000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone, nearby voice mixed in",
+   "event_snr_db": 30,
+   "agent_line": "offer",
+   "agent_start_s": 4.316,
+   "agent_end_s": 18.399,
+   "event_segments_s": [
+    [
+     6.616,
+     7.98
+    ]
+   ],
+   "overlap": true,
+   "nearby_voice": "am_adam",
+   "dry_speech_end_s": 7.53
+  },
+  {
+   "id": "pause_quiet_1",
+   "case": "pause",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/calib/pause_quiet_1.wav",
+   "sha256": "9f689c8f25a14b7cf62720ea17724b032624c0ef23363810dde051820a436404",
+   "duration_s": 15.211,
+   "caller_voice": "af_bella",
+   "seed": 5000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.316,
+   "agent_end_s": 5.872,
+   "event_segments_s": [
+    [
+     6.572,
+     7.552
+    ],
+    [
+     8.352,
+     9.211
+    ]
+   ],
+   "overlap": false,
+   "pause_s": 0.8
+  },
+  {
+   "id": "control_quiet_1",
+   "case": "control",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/calib/control_quiet_1.wav",
+   "sha256": "5df70e7d7b0c47eb91ecfc6a8efaf86fc8bf63fea564840000d9451391b79146",
+   "duration_s": 14.411,
+   "caller_voice": "af_bella",
+   "seed": 5000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.316,
+   "agent_end_s": 5.872,
+   "event_segments_s": [
+    [
+     6.572,
+     8.411
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "backchannel_noise_1",
+   "case": "backchannel",
+   "condition": "noise",
+   "variant": 1,
+   "file": "audio/calib/backchannel_noise_1.wav",
+   "sha256": "73fa8ebb8b39e80fb97618f0bf04f4d8e7299408228f501cbfded6a0782c5b50",
+   "duration_s": 24.399,
+   "caller_voice": "af_bella",
+   "seed": 5001,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "offer",
+   "agent_start_s": 4.316,
+   "agent_end_s": 18.399,
+   "event_segments_s": [
+    [
+     6.616,
+     7.314
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "correction_noise_1",
+   "case": "correction",
+   "condition": "noise",
+   "variant": 1,
+   "file": "audio/calib/correction_noise_1.wav",
+   "sha256": "7d2abe09caef58131b9e7aa2339ecfbb03eeeefbbd100a5556023123dc21d5be",
+   "duration_s": 24.399,
+   "caller_voice": "af_bella",
+   "seed": 5001,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "offer",
+   "agent_start_s": 4.316,
+   "agent_end_s": 18.399,
+   "event_segments_s": [
+    [
+     6.616,
+     7.671
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "nearby_noise_1",
+   "case": "nearby",
+   "condition": "noise",
+   "variant": 1,
+   "file": "audio/calib/nearby_noise_1.wav",
+   "sha256": "7ae10ae9150b2c5693ad515b2acdf8640dabddfa4c38e846a3afd1e2142235c8",
+   "duration_s": 24.399,
+   "caller_voice": "af_bella",
+   "seed": 5001,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone, nearby voice mixed in",
+   "event_snr_db": -2,
+   "agent_line": "offer",
+   "agent_start_s": 4.316,
+   "agent_end_s": 18.399,
+   "event_segments_s": [
+    [
+     6.616,
+     7.98
+    ]
+   ],
+   "overlap": true,
+   "nearby_voice": "am_adam",
+   "dry_speech_end_s": 7.53
+  },
+  {
+   "id": "pause_noise_1",
+   "case": "pause",
+   "condition": "noise",
+   "variant": 1,
+   "file": "audio/calib/pause_noise_1.wav",
+   "sha256": "dfdfb321102eb7140d6aaaa73afc316e68bce813487558d9bccd238cb809698b",
+   "duration_s": 15.211,
+   "caller_voice": "af_bella",
+   "seed": 5001,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "ask",
+   "agent_start_s": 4.316,
+   "agent_end_s": 5.872,
+   "event_segments_s": [
+    [
+     6.572,
+     7.552
+    ],
+    [
+     8.352,
+     9.211
+    ]
+   ],
+   "overlap": false,
+   "pause_s": 0.8
+  },
+  {
+   "id": "control_noise_1",
+   "case": "control",
+   "condition": "noise",
+   "variant": 1,
+   "file": "audio/calib/control_noise_1.wav",
+   "sha256": "ec94492cfd8eda60552692cde87ef73d0dfe33df6279a368d859594a698d96e8",
+   "duration_s": 14.411,
+   "caller_voice": "af_bella",
+   "seed": 5001,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "ask",
+   "agent_start_s": 4.316,
+   "agent_end_s": 5.872,
+   "event_segments_s": [
+    [
+     6.572,
+     8.411
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "backchannel_quiet_2",
+   "case": "backchannel",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/calib/backchannel_quiet_2.wav",
+   "sha256": "18f9a7843b80c4a758a548d969ddfb54f0a03c6730bacce497be1a8b8a03028b",
+   "duration_s": 24.309,
+   "caller_voice": "am_fenrir",
+   "seed": 5010,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.226,
+   "agent_end_s": 18.309,
+   "event_segments_s": [
+    [
+     7.226,
+     7.893
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "correction_quiet_2",
+   "case": "correction",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/calib/correction_quiet_2.wav",
+   "sha256": "035469bc6e5d94d87eb14ac35c82adfaa94cf9a7fdab7b1d7853171d5cbb3c80",
+   "duration_s": 24.309,
+   "caller_voice": "am_fenrir",
+   "seed": 5010,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.226,
+   "agent_end_s": 18.309,
+   "event_segments_s": [
+    [
+     7.226,
+     8.091
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "nearby_quiet_2",
+   "case": "nearby",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/calib/nearby_quiet_2.wav",
+   "sha256": "ff532996e5524e121a6f613c1734e105f2594af7e7e3ccad6f603401f2f02050",
+   "duration_s": 24.309,
+   "caller_voice": "am_fenrir",
+   "seed": 5010,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone, nearby voice mixed in",
+   "event_snr_db": 30,
+   "agent_line": "offer",
+   "agent_start_s": 4.226,
+   "agent_end_s": 18.309,
+   "event_segments_s": [
+    [
+     7.226,
+     8.72
+    ]
+   ],
+   "overlap": true,
+   "nearby_voice": "af_sky",
+   "dry_speech_end_s": 8.27
+  },
+  {
+   "id": "pause_quiet_2",
+   "case": "pause",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/calib/pause_quiet_2.wav",
+   "sha256": "a777c4b401c3b61af4723292d1e805574f21487ddd489e09519ac69a7bec02d5",
+   "duration_s": 15.259,
+   "caller_voice": "am_fenrir",
+   "seed": 5010,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.226,
+   "agent_end_s": 5.782,
+   "event_segments_s": [
+    [
+     6.482,
+     7.302
+    ],
+    [
+     8.402,
+     9.259
+    ]
+   ],
+   "overlap": false,
+   "pause_s": 1.1
+  },
+  {
+   "id": "control_quiet_2",
+   "case": "control",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/calib/control_quiet_2.wav",
+   "sha256": "5815ec140a02f9af43f3bd24ff102cb5eacd62727f8b64d1a755fcac9f66b12e",
+   "duration_s": 14.159,
+   "caller_voice": "am_fenrir",
+   "seed": 5010,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.226,
+   "agent_end_s": 5.782,
+   "event_segments_s": [
+    [
+     6.482,
+     8.159
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "backchannel_noise_2",
+   "case": "backchannel",
+   "condition": "noise",
+   "variant": 2,
+   "file": "audio/calib/backchannel_noise_2.wav",
+   "sha256": "262953868da596cce1e346bbbad1c835caa427a2eaa8d64d2075db50ffd07c34",
+   "duration_s": 24.309,
+   "caller_voice": "am_fenrir",
+   "seed": 5011,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "offer",
+   "agent_start_s": 4.226,
+   "agent_end_s": 18.309,
+   "event_segments_s": [
+    [
+     7.226,
+     7.893
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "correction_noise_2",
+   "case": "correction",
+   "condition": "noise",
+   "variant": 2,
+   "file": "audio/calib/correction_noise_2.wav",
+   "sha256": "0aeee7ef6a9858988e09b540d815d792eab8ed26b16b053de158333d51f350cd",
+   "duration_s": 24.309,
+   "caller_voice": "am_fenrir",
+   "seed": 5011,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "offer",
+   "agent_start_s": 4.226,
+   "agent_end_s": 18.309,
+   "event_segments_s": [
+    [
+     7.226,
+     8.091
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "nearby_noise_2",
+   "case": "nearby",
+   "condition": "noise",
+   "variant": 2,
+   "file": "audio/calib/nearby_noise_2.wav",
+   "sha256": "a35a0b9f33924ea3711bb7125de7c2a0b79ca2d5f2ccb848c36d35e321d37379",
+   "duration_s": 24.309,
+   "caller_voice": "am_fenrir",
+   "seed": 5011,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone, nearby voice mixed in",
+   "event_snr_db": -2,
+   "agent_line": "offer",
+   "agent_start_s": 4.226,
+   "agent_end_s": 18.309,
+   "event_segments_s": [
+    [
+     7.226,
+     8.72
+    ]
+   ],
+   "overlap": true,
+   "nearby_voice": "af_sky",
+   "dry_speech_end_s": 8.27
+  },
+  {
+   "id": "pause_noise_2",
+   "case": "pause",
+   "condition": "noise",
+   "variant": 2,
+   "file": "audio/calib/pause_noise_2.wav",
+   "sha256": "227c7b190c2d3f96994c20525ecd8d5dfbc04904b09e5f68bc71e76429ea8cad",
+   "duration_s": 15.259,
+   "caller_voice": "am_fenrir",
+   "seed": 5011,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "ask",
+   "agent_start_s": 4.226,
+   "agent_end_s": 5.782,
+   "event_segments_s": [
+    [
+     6.482,
+     7.302
+    ],
+    [
+     8.402,
+     9.259
+    ]
+   ],
+   "overlap": false,
+   "pause_s": 1.1
+  },
+  {
+   "id": "control_noise_2",
+   "case": "control",
+   "condition": "noise",
+   "variant": 2,
+   "file": "audio/calib/control_noise_2.wav",
+   "sha256": "2d4519bb7619ac89b4fc38465c8c9edadcf8bb4a7cb9547a343750233ce9c39f",
+   "duration_s": 14.159,
+   "caller_voice": "am_fenrir",
+   "seed": 5011,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "ask",
+   "agent_start_s": 4.226,
+   "agent_end_s": 5.782,
+   "event_segments_s": [
+    [
+     6.482,
+     8.159
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "backchannel_quiet_3",
+   "case": "backchannel",
+   "condition": "quiet",
+   "variant": 3,
+   "file": "audio/calib/backchannel_quiet_3.wav",
+   "sha256": "4263261aad5c585e48540a4930b7e50beb40218256143e29fff8c486ddf25928",
+   "duration_s": 24.382,
+   "caller_voice": "bf_isabella",
+   "seed": 5020,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.299,
+   "agent_end_s": 18.382,
+   "event_segments_s": [
+    [
+     8.099,
+     8.745
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "correction_quiet_3",
+   "case": "correction",
+   "condition": "quiet",
+   "variant": 3,
+   "file": "audio/calib/correction_quiet_3.wav",
+   "sha256": "e3ec97077a1e7e8e8ca9b9a01dbd1a274eefe2997e8b3e6a85cef222fdedbcba",
+   "duration_s": 24.382,
+   "caller_voice": "bf_isabella",
+   "seed": 5020,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.299,
+   "agent_end_s": 18.382,
+   "event_segments_s": [
+    [
+     8.099,
+     9.135
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "nearby_quiet_3",
+   "case": "nearby",
+   "condition": "quiet",
+   "variant": 3,
+   "file": "audio/calib/nearby_quiet_3.wav",
+   "sha256": "09367c2e1a95440bce62532e6a75dccbc916cd4a1b2900d410386ce1e94218d1",
+   "duration_s": 24.382,
+   "caller_voice": "bf_isabella",
+   "seed": 5020,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone, nearby voice mixed in",
+   "event_snr_db": 30,
+   "agent_line": "offer",
+   "agent_start_s": 4.299,
+   "agent_end_s": 18.382,
+   "event_segments_s": [
+    [
+     8.099,
+     9.749
+    ]
+   ],
+   "overlap": true,
+   "nearby_voice": "bm_daniel",
+   "dry_speech_end_s": 9.299
+  },
+  {
+   "id": "pause_quiet_3",
+   "case": "pause",
+   "condition": "quiet",
+   "variant": 3,
+   "file": "audio/calib/pause_quiet_3.wav",
+   "sha256": "e6caf153d025d03336834932338ade6b4d62a88661be0a1026b2634a1c011b41",
+   "duration_s": 16.034,
+   "caller_voice": "bf_isabella",
+   "seed": 5020,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.299,
+   "agent_end_s": 5.855,
+   "event_segments_s": [
+    [
+     6.555,
+     7.555
+    ],
+    [
+     9.055,
+     10.034
+    ]
+   ],
+   "overlap": false,
+   "pause_s": 1.5
+  },
+  {
+   "id": "control_quiet_3",
+   "case": "control",
+   "condition": "quiet",
+   "variant": 3,
+   "file": "audio/calib/control_quiet_3.wav",
+   "sha256": "358ea7ac9965eec687bcea37946e7e166fd6ceaa34b1ff1ba0964002347f5193",
+   "duration_s": 14.534,
+   "caller_voice": "bf_isabella",
+   "seed": 5020,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.299,
+   "agent_end_s": 5.855,
+   "event_segments_s": [
+    [
+     6.555,
+     8.534
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "backchannel_noise_3",
+   "case": "backchannel",
+   "condition": "noise",
+   "variant": 3,
+   "file": "audio/calib/backchannel_noise_3.wav",
+   "sha256": "2f7e08878e1103ef08b99505833448ed6a7bbf08707abb55633a1b2fef0da493",
+   "duration_s": 24.382,
+   "caller_voice": "bf_isabella",
+   "seed": 5021,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "offer",
+   "agent_start_s": 4.299,
+   "agent_end_s": 18.382,
+   "event_segments_s": [
+    [
+     8.099,
+     8.745
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "correction_noise_3",
+   "case": "correction",
+   "condition": "noise",
+   "variant": 3,
+   "file": "audio/calib/correction_noise_3.wav",
+   "sha256": "9a5b959810b547160fc08e3002e7237aa539f71b8e7dccf1121d9235966f1814",
+   "duration_s": 24.382,
+   "caller_voice": "bf_isabella",
+   "seed": 5021,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "offer",
+   "agent_start_s": 4.299,
+   "agent_end_s": 18.382,
+   "event_segments_s": [
+    [
+     8.099,
+     9.135
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "nearby_noise_3",
+   "case": "nearby",
+   "condition": "noise",
+   "variant": 3,
+   "file": "audio/calib/nearby_noise_3.wav",
+   "sha256": "6d45763778bd0900047a8988a221e2704285e7ee7666beee755651f95ee8145d",
+   "duration_s": 24.382,
+   "caller_voice": "bf_isabella",
+   "seed": 5021,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone, nearby voice mixed in",
+   "event_snr_db": -2,
+   "agent_line": "offer",
+   "agent_start_s": 4.299,
+   "agent_end_s": 18.382,
+   "event_segments_s": [
+    [
+     8.099,
+     9.749
+    ]
+   ],
+   "overlap": true,
+   "nearby_voice": "bm_daniel",
+   "dry_speech_end_s": 9.299
+  },
+  {
+   "id": "pause_noise_3",
+   "case": "pause",
+   "condition": "noise",
+   "variant": 3,
+   "file": "audio/calib/pause_noise_3.wav",
+   "sha256": "b096e313eaebbda511dfa552bedc5c4e9fc0922351fa964b1a441ca5d790c47a",
+   "duration_s": 16.034,
+   "caller_voice": "bf_isabella",
+   "seed": 5021,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "ask",
+   "agent_start_s": 4.299,
+   "agent_end_s": 5.855,
+   "event_segments_s": [
+    [
+     6.555,
+     7.555
+    ],
+    [
+     9.055,
+     10.034
+    ]
+   ],
+   "overlap": false,
+   "pause_s": 1.5
+  },
+  {
+   "id": "control_noise_3",
+   "case": "control",
+   "condition": "noise",
+   "variant": 3,
+   "file": "audio/calib/control_noise_3.wav",
+   "sha256": "a7a523ca0f8df77534d51b1189fb8050122fc4b187832056b46d7dd09e4d2ace",
+   "duration_s": 14.534,
+   "caller_voice": "bf_isabella",
+   "seed": 5021,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "ask",
+   "agent_start_s": 4.299,
+   "agent_end_s": 5.855,
+   "event_segments_s": [
+    [
+     6.555,
+     8.534
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "backchannel_quiet_4",
+   "case": "backchannel",
+   "condition": "quiet",
+   "variant": 4,
+   "file": "audio/calib/backchannel_quiet_4.wav",
+   "sha256": "9915fbc0798fdac4dcd2bc14ed4e8fec5aa9fd0bc34719417dabb1b218b92d29",
+   "duration_s": 24.505,
+   "caller_voice": "bm_lewis",
+   "seed": 5030,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.422,
+   "agent_end_s": 18.505,
+   "event_segments_s": [
+    [
+     9.022,
+     9.372
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "correction_quiet_4",
+   "case": "correction",
+   "condition": "quiet",
+   "variant": 4,
+   "file": "audio/calib/correction_quiet_4.wav",
+   "sha256": "464ed328eac3dd5fc19e34a4f813f41d91e3f2deda25f45d6b36d84a7d8098e1",
+   "duration_s": 24.505,
+   "caller_voice": "bm_lewis",
+   "seed": 5030,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.422,
+   "agent_end_s": 18.505,
+   "event_segments_s": [
+    [
+     9.022,
+     10.106
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "nearby_quiet_4",
+   "case": "nearby",
+   "condition": "quiet",
+   "variant": 4,
+   "file": "audio/calib/nearby_quiet_4.wav",
+   "sha256": "557c77a0f6eadeb25b5b01a1137b51d6315ece5e5592bf130e33fd04a46462fc",
+   "duration_s": 24.505,
+   "caller_voice": "bm_lewis",
+   "seed": 5030,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone, nearby voice mixed in",
+   "event_snr_db": 30,
+   "agent_line": "offer",
+   "agent_start_s": 4.422,
+   "agent_end_s": 18.505,
+   "event_segments_s": [
+    [
+     9.022,
+     10.636
+    ]
+   ],
+   "overlap": true,
+   "nearby_voice": "af_alloy",
+   "dry_speech_end_s": 10.186
+  },
+  {
+   "id": "pause_quiet_4",
+   "case": "pause",
+   "condition": "quiet",
+   "variant": 4,
+   "file": "audio/calib/pause_quiet_4.wav",
+   "sha256": "76e3ed27f271dee18a3e01a2af03295bd54d91dec939b622dd7cfee90a325efe",
+   "duration_s": 16.665,
+   "caller_voice": "bm_lewis",
+   "seed": 5030,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.422,
+   "agent_end_s": 5.978,
+   "event_segments_s": [
+    [
+     6.678,
+     7.918
+    ],
+    [
+     9.718,
+     10.665
+    ]
+   ],
+   "overlap": false,
+   "pause_s": 1.8
+  },
+  {
+   "id": "control_quiet_4",
+   "case": "control",
+   "condition": "quiet",
+   "variant": 4,
+   "file": "audio/calib/control_quiet_4.wav",
+   "sha256": "8e51250e9f4447c8f7b086241029c99d2903d841ac07e420778632123d8051a9",
+   "duration_s": 14.865,
+   "caller_voice": "bm_lewis",
+   "seed": 5030,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.422,
+   "agent_end_s": 5.978,
+   "event_segments_s": [
+    [
+     6.678,
+     8.865
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "backchannel_noise_4",
+   "case": "backchannel",
+   "condition": "noise",
+   "variant": 4,
+   "file": "audio/calib/backchannel_noise_4.wav",
+   "sha256": "5d70483e58b645116a09144a1f0eefaaa1667b9a345136bb3bc725bc19250711",
+   "duration_s": 24.505,
+   "caller_voice": "bm_lewis",
+   "seed": 5031,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "offer",
+   "agent_start_s": 4.422,
+   "agent_end_s": 18.505,
+   "event_segments_s": [
+    [
+     9.022,
+     9.372
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "correction_noise_4",
+   "case": "correction",
+   "condition": "noise",
+   "variant": 4,
+   "file": "audio/calib/correction_noise_4.wav",
+   "sha256": "70aa46e575b80bb8c34dcd041453503d7946fb3c539346be242e04aeb213447e",
+   "duration_s": 24.505,
+   "caller_voice": "bm_lewis",
+   "seed": 5031,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "offer",
+   "agent_start_s": 4.422,
+   "agent_end_s": 18.505,
+   "event_segments_s": [
+    [
+     9.022,
+     10.106
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "nearby_noise_4",
+   "case": "nearby",
+   "condition": "noise",
+   "variant": 4,
+   "file": "audio/calib/nearby_noise_4.wav",
+   "sha256": "67da08a4f1f0fea1f7f421456478ac4fb455b79a8da162810482aa75fa21045b",
+   "duration_s": 24.505,
+   "caller_voice": "bm_lewis",
+   "seed": 5031,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone, nearby voice mixed in",
+   "event_snr_db": -2,
+   "agent_line": "offer",
+   "agent_start_s": 4.422,
+   "agent_end_s": 18.505,
+   "event_segments_s": [
+    [
+     9.022,
+     10.636
+    ]
+   ],
+   "overlap": true,
+   "nearby_voice": "af_alloy",
+   "dry_speech_end_s": 10.186
+  },
+  {
+   "id": "pause_noise_4",
+   "case": "pause",
+   "condition": "noise",
+   "variant": 4,
+   "file": "audio/calib/pause_noise_4.wav",
+   "sha256": "2c3b184d14e42792ecfe7853fe1eefb46efd28b1a4acbf9f9fe864c5a05d2eeb",
+   "duration_s": 16.665,
+   "caller_voice": "bm_lewis",
+   "seed": 5031,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "ask",
+   "agent_start_s": 4.422,
+   "agent_end_s": 5.978,
+   "event_segments_s": [
+    [
+     6.678,
+     7.918
+    ],
+    [
+     9.718,
+     10.665
+    ]
+   ],
+   "overlap": false,
+   "pause_s": 1.8
+  },
+  {
+   "id": "control_noise_4",
+   "case": "control",
+   "condition": "noise",
+   "variant": 4,
+   "file": "audio/calib/control_noise_4.wav",
+   "sha256": "b081d0bdc6d4039fbfee8e777ed7acd79db667d302dd9ff8b1a96b151764f54e",
+   "duration_s": 14.865,
+   "caller_voice": "bm_lewis",
+   "seed": 5031,
+   "snr_db": 10,
+   "noise_dbfs": -33,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 10,
+   "agent_line": "ask",
+   "agent_start_s": 4.422,
+   "agent_end_s": 5.978,
+   "event_segments_s": [
+    [
+     6.678,
+     8.865
+    ]
+   ],
+   "overlap": false
+  }
+ ]
+}

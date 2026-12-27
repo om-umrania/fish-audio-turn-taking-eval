@@ -1,0 +1,92 @@
+{
+ "am_santa: Make it six.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "af_nova: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.92,
+  "heard": [
+   "can you move it to",
+   "after 4"
+  ]
+ },
+ "af_nova: Wait, after four.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "wait after 4"
+ },
+ "af_river: Make it six.": {
+  "speed": 0.9,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "am_echo: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.92,
+  "heard": [
+   "can you move it to",
+   "after four"
+  ]
+ },
+ "am_echo: Wait, after four.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "wait after four"
+ },
+ "am_adam: Make it six.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "bf_lily: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.94,
+  "heard": [
+   "can you move it to",
+   "after four"
+  ]
+ },
+ "bf_lily: Wait, after four.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "wait after four"
+ },
+ "bf_alice: Make it six.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "am_onyx: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.82,
+  "heard": [
+   "can you move it to",
+   "after 4"
+  ]
+ },
+ "am_onyx: Wait, after four.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "wait after 4"
+ },
+ "af_nicole: Make it six.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "af_aoede: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.62,
+  "heard": [
+   "can you move it to",
+   "after four"
+  ]
+ },
+ "af_aoede: Wait, after four.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "wait after 4"
+ }
+}

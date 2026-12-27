@@ -1,0 +1,131 @@
+{
+ "calibration_clips": 40,
+ "grid": 1782,
+ "objective": "max correct actions, then least mean delay",
+ "silero_tuned": {
+  "threshold": 0.9,
+  "min_speech_s": 0.7,
+  "hangover_s": 1.9,
+  "gap_s": 0.1,
+  "correct": 39,
+  "of": 40,
+  "mean_barge_delay_s": 0.759,
+  "mean_commit_delay_s": 1.902,
+  "per_case": {
+   "backchannel": 7,
+   "correction": 8,
+   "nearby": 8,
+   "pause": 8,
+   "control": 8
+  }
+ },
+ "top5": [
+  {
+   "threshold": 0.9,
+   "min_speech_s": 0.7,
+   "hangover_s": 1.9,
+   "gap_s": 0.1,
+   "correct": 39,
+   "of": 40,
+   "mean_barge_delay_s": 0.759,
+   "mean_commit_delay_s": 1.902,
+   "per_case": {
+    "backchannel": 7,
+    "correction": 8,
+    "nearby": 8,
+    "pause": 8,
+    "control": 8
+   }
+  },
+  {
+   "threshold": 0.8,
+   "min_speech_s": 0.8,
+   "hangover_s": 1.9,
+   "gap_s": 0.1,
+   "correct": 39,
+   "of": 40,
+   "mean_barge_delay_s": 0.839,
+   "mean_commit_delay_s": 1.908,
+   "per_case": {
+    "backchannel": 8,
+    "correction": 8,
+    "nearby": 7,
+    "pause": 8,
+    "control": 8
+   }
+  },
+  {
+   "threshold": 0.9,
+   "min_speech_s": 0.8,
+   "hangover_s": 1.9,
+   "gap_s": 0.1,
+   "correct": 39,
+   "of": 40,
+   "mean_barge_delay_s": 0.853,
+   "mean_commit_delay_s": 1.902,
+   "per_case": {
+    "backchannel": 8,
+    "correction": 7,
+    "nearby": 8,
+    "pause": 8,
+    "control": 8
+   }
+  },
+  {
+   "threshold": 0.9,
+   "min_speech_s": 0.7,
+   "hangover_s": 2.1,
+   "gap_s": 0.1,
+   "correct": 39,
+   "of": 40,
+   "mean_barge_delay_s": 0.759,
+   "mean_commit_delay_s": 2.094,
+   "per_case": {
+    "backchannel": 7,
+    "correction": 8,
+    "nearby": 8,
+    "pause": 8,
+    "control": 8
+   }
+  },
+  {
+   "threshold": 0.8,
+   "min_speech_s": 0.8,
+   "hangover_s": 2.1,
+   "gap_s": 0.1,
+   "correct": 39,
+   "of": 40,
+   "mean_barge_delay_s": 0.839,
+   "mean_commit_delay_s": 2.1,
+   "per_case": {
+    "backchannel": 8,
+    "correction": 8,
+    "nearby": 7,
+    "pause": 8,
+    "control": 8
+   }
+  }
+ ],
+ "silero_default": {
+  "threshold": 0.5,
+  "min_speech_s": 0.0,
+  "hangover_s": 0.1,
+  "source": "silero-vad 6.3 VADIterator defaults: threshold 0.5, min_silence_duration_ms 100, no minimum speech"
+ },
+ "smart_turn": {
+  "model": "pipecat-ai/smart-turn-v3 smart-turn-v3.2-cpu.onnx",
+  "revision": "f766f81d3cfdf7737ac64aad813d91bbfd56bf93",
+  "complete_if_above": 0.5,
+  "pause_s": 0.2,
+  "fallback_s": 3.0,
+  "gate": "silero_tuned threshold and min speech"
+ },
+ "atd": {
+  "model": "fishaudio/realtime1-mini-atd",
+  "revision": "b7cab5a63786c04922603a924af77d9888cb0bed",
+  "code": "fishaudio/fish-realtime@1fc6fb57a3d67ac55423e769ca99df3e19705880",
+  "decode": "official defaults, untouched",
+  "preroll_chunks": 4
+ },
+ "downstream_s": 0.3
+}
