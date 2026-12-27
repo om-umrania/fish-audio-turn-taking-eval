@@ -1,4 +1,5 @@
-"""run.py ARM SPLIT MODE   ARM: silero_default silero_tuned smart_turn atd | MODE: open closed"""
+"""run.py ARM SPLIT MODE   ARM: silero_default silero_tuned smart_turn atd | MODE: open closed fixed
+   fixed = closed, but every block costs 142 ms (the first test's median), so load on the machine cannot change the result"""
 import json, sys, time
 import soundfile as sf
 from common import *
@@ -13,16 +14,17 @@ def make(arm):
 _d = {}
 def main(arm, split, mode):
     det = _d.setdefault(arm, None) or _d.update({arm: make(arm)}) or _d[arm]; d = ROOT / "logs" / mode / arm; d.mkdir(parents=True, exist_ok=True); t0 = time.time()
+    if mode == "fixed": feed = det.feed; det.feed = lambda x, playing: (lambda ev, _, tr: (ev, .142, tr))(*feed(x, playing))
     for c in cases(split):
         assert sha(ROOT / c["file"]) == c["sha256"], c["id"]
         if arm == "smart_turn" and c["overlap"]: r = dict(na="Smart Turn judges completion at a pause; it does not classify overlap")
         else:
-            try: r = agent.run(det, c, closed=mode == "closed")
+            try: r = agent.run(det, c, closed=mode != "open")
             except Exception as e: r = dict(failed=f"{type(e).__name__}: {e}")
         r = dict(clip=c["id"], arm=arm, mode=mode, sha256=c["sha256"], **r)
         (d / f"{c['id']}.json").write_text(json.dumps(r, ensure_ascii=False))
-        if mode == "closed" and "log" in r:
-            p = ROOT / "audio/calls" / arm; p.mkdir(parents=True, exist_ok=True); sf.write(p / f"{c['id']}.flac", agent.recording(c, r), SR)
+        if mode != "open" and "log" in r:
+            p = ROOT / "audio/calls" / (arm if mode == "closed" else f"{arm}_fixed"); p.mkdir(parents=True, exist_ok=True); sf.write(p / f"{c['id']}.flac", agent.recording(c, r), SR)
     print(arm, split, mode, f"{time.time() - t0:.0f}s")
 if __name__ == "__main__":
     for split in sys.argv[2].split(","):

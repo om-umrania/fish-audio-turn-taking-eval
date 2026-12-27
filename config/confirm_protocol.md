@@ -15,3 +15,11 @@
 - Pauses are at most 1.9 s, the wait that Silero was tuned to. Longer pauses would break it.
 - One bystander voice (`am_adam`) also appears as a bystander in the tuning clips. The unused voices ran out.
 - One planned caller (`bf_alice`) was swapped with a bystander because its pause clip failed the wording check. No detector had run.
+
+## Amendment, committed while Fish was running and before any pass or fail result was viewed
+
+The Mac became overloaded during the Fish run (other apps, memory swapping). At 24 of 45 clips, Fish's median block time was about 270 ms against 142 ms in the first test, and one block stalled for 32.7 s. Only block times had been viewed. The simulated clock includes compute time, so the load can change both delays and outcomes.
+
+- The planned run continues to the end and is reported as it is.
+- Fish then runs once more on the same clips with each block's compute time fixed at 142 ms, the first test's median (`run.py atd confirm fixed`). Load on the Mac cannot affect that run. The model still decides everything.
+- Both results are reported, whichever is better. Delays are quoted from the fixed-time run, because the loaded delays describe the Mac's load, not Fish.
