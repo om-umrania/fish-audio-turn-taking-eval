@@ -10,7 +10,7 @@ Does a correct booking hide a bad call? This folder tests Fish Audio's open turn
 |---|---|
 | `summary.md` | Findings and limits |
 | `site/` | The dashboard: every trial, playable, with timelines |
-| `runs.csv`, `confirm_runs.csv` | First and second test: 180 rows each (45 clips × 4 systems), failures kept, N/A marked |
+| `runs.csv`, `confirm_runs.csv` | First test: 180 rows (45 clips × 4 systems). Second test: 225, because Fish's fixed-time repeat adds 45 (`atd_fixed`). Failures kept, N/A marked |
 | `pairs.csv` | One row per clip, stock Silero, tuned Silero and Fish side by side |
 | `results.json`, `confirm.json` | All counts, delays and extra checks |
 | `cases.json` | 45 test clips: timings, pause lengths, levels, noise, seeds, voices, SHA-256 |
@@ -74,7 +74,7 @@ Then, from `code/`, with `PY="$TT_WORK/env/.venv/bin/python"` and `HF_HUB_OFFLIN
 | “Mm-hm” with agent talking or silent | `$PY state_test.py`, `$PY state_silero.py` | 2 min |
 | Silero settings scored on the test clips | `$PY oracle.py` | 1 min |
 | Score and write | `$PY score.py`, then `$PY report.py`, then `$PY page.py backchannel_quiet_1 silero_default atd` | 10 s |
-| Second test | `$PY run.py ARM confirm closed`, `$PY run.py atd confirm fixed`, then `$PY confirm.py` | 8 to 14 min each for Fish |
+| Second test | `$PY run.py ARM confirm closed`, `$PY run.py atd confirm fixed`, then `$PY confirm.py` | 20 min for Fish's planned run on the overloaded Mac, 14 min for the repeat |
 | **Check the scored results against the logs** | `$PY score.py --check` and `$PY confirm.py --check` | 10 s each |
 | Rebuild the dashboard | `$PY page.py --site` (needs `ffmpeg` and your own runs, which write the call recordings) | 1 min |
 
@@ -82,7 +82,7 @@ The two checks rebuild the result tables from the logs. They do not recompute fo
 
 Reruns can differ slightly, because the simulated clock includes measured compute time. In 7 repeats, one Smart Turn call (`pause_noise_3`) ended without a booking 3 times. Its pass or fail did not change.
 
-**About the hash files.** `evidence/confirm_frozen_before_run.sha256` lists the files locked before the second test, and the first two commits show the order. Two of them changed after that, both in the second commit: `code/run.py` gained the fixed-time mode, and the rules file gained its amendment. The two older hash files are from the first test. Several files they list changed later: clip details were corrected in the JSON files, and scripts were edited. The test audio did not change.
+**About the hash files.** `evidence/confirm_frozen_before_run.sha256` lists the files locked before the second test, and the first two commits show the order. Two of them changed after that, both in the second commit: `code/run.py` gained the fixed-time mode, and the rules file gained its amendment. The two older hash files are from the first test. Several files they list changed later: Silero was retuned, which changed `config/frozen.json`, clip details were corrected in the JSON files, and scripts were edited. The test audio did not change.
 
 The clips are included, so they do not need rebuilding. To rebuild them, also download the [Kokoro model and voices](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into `$TT_WORK/models` and run `$PY make_cases.py` (or `$PY make_cases.py confirm`). A rebuild gave identical hashes for all 95 clips of the first test. The “mm-hm” recordings in `audio/source` came from a second environment (`config/requirements-ack.txt`, `ack_*.py`); that step was not rerun to check it repeats exactly.
 
