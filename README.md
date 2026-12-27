@@ -1,6 +1,6 @@
 # Fish Audio turn-taking evaluation
 
-Does a correct booking hide a bad call? This folder tests Fish Audio's open turn detector (Realtime1-Mini-ATD) against Silero VAD and Pipecat Smart Turn on 45 synthetic delivery-rescheduling clips. Everything ran locally on one Mac on 27 December 2026, with synthetic voices and no paid service. This is an independent test, not affiliated with Fish Audio, Silero or Pipecat.
+Does a correct booking hide a bad call? This folder tests Fish Audio's open turn detector (Realtime1-Mini-ATD) against Silero VAD and Pipecat Smart Turn on two sets of 45 synthetic delivery-rescheduling clips. Everything ran locally on one Mac on 27 December 2026, with synthetic voices and no paid service. This is an independent test, not affiliated with Fish Audio, Silero or Pipecat.
 
 **Start here:** [`summary.md`](summary.md) has the counts, limits and product decision. Open `site/index.html` in a browser to see and hear every call.
 

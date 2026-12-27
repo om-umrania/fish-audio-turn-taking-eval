@@ -18,13 +18,14 @@ def trade(rows, res):
     return out
 
 def facts(rows, res):
+    import score
     T = res["table"]; t = trade(rows, res); f = next(p for p in t if p["k"] == "f"); si = [p for p in t if p["k"] == "s"]
     nohead = f["x"] + DOWNSTREAM_S; near = lambda x: next(p for p in si if p["x"] >= x)
     g = lambda a, k, q="all": T[f"{a}/{q}"][k]
     tp = sum(any(e["event"] == "tick" and e["decoded"] == "third_party" for e in J(f"logs/open/atd/{c['id']}.json")["log"]) for c in cases() if c["case"] == "nearby")
     eager = {n: sum(any(e["event"] == "tick" and e[n] == "eager" and e["t"] >= c["event_segments_s"][0][1] for e in J(f"logs/open/atd/{c['id']}.json")["log"]) for c in cases() if c["case"] == "correction") for n in ("raw", "decoded")}
     lp = [any(e["event"] == "tick" and e["raw"] == "turn_end" and c["event_segments_s"][0][1] <= e["t"] < c["event_segments_s"][1][0] for e in J(f"logs/closed/atd/{c['id']}.json")["log"]) for c in cases("exploratory") if c["case"] == "long_pause"]
-    return dict(eager=eager, near3=next(p for p in si if p["x0"] >= f["x"]), C=J("confirm.json"), old=J("evidence/superseded_v1_scores.json"), lp=f"{sum(lp)}/{len(lp)}", T=T, g=g, fish=f, near=near(f["x"]), near2=near(nohead), nohead=round(nohead, 2), D=res["delays_ms"], S=res["atd_steps"], ab=res["ablation_open_loop"], ps=J("evidence/playing_vs_idle.json")["results"], psi=J("evidence/playing_vs_idle_silero.json")["results"], tp=tp, par=J("evidence/atd_parity.json"), orc=J("evidence/silero_oracle.json")["best"], fz=J("config/frozen.json"), v1=J("evidence/frozen_v1_superseded.json"))
+    return dict(eager=eager, near3=next(p for p in si if p["x0"] >= f["x"]), C=J("confirm.json"), old={a: score.frac([score.row(c, J(f"evidence/superseded_v1/{a}/{c['id']}.json")) for c in cases()], "first_time_pass") for a in ("silero_tuned", "smart_turn")}, lp=f"{sum(lp)}/{len(lp)}", T=T, g=g, fish=f, near=near(f["x"]), near2=near(nohead), nohead=round(nohead, 2), D=res["delays_ms"], S=res["atd_steps"], ab=res["ablation_open_loop"], ps=J("evidence/playing_vs_idle.json")["results"], psi=J("evidence/playing_vs_idle_silero.json")["results"], tp=tp, par=J("evidence/atd_parity.json"), orc=J("evidence/silero_oracle.json")["best"], fz=J("config/frozen.json"), v1=J("evidence/frozen_v1_superseded.json"))
 
 def summary(rows, res):
     F = facts(rows, res); g, D, S, ab, ps = F["g"], F["D"], F["S"], F["ab"], F["ps"]; med = lambda a, k, q="all": s1(g(a, k, q)["median"]); p90 = lambda a, k: s1(g(a, k)["p90"])
@@ -54,7 +55,7 @@ Run on 27 December 2026 on one MacBook Pro (M4 Pro, 24 GB), with synthetic deliv
 1. **Yes, a correct booking hides bad calls.** With stock Silero settings the booking ended up right in {g('silero_default', 'final_slot_correct')} calls in the first test and {c('silero_default', 'final_slot_correct')} in the second. Only {g('silero_default', 'pass_total')} and {c('silero_default', 'pass_total')} went right first time. In the rest, the agent stopped for a “mm-hm” or a nearby voice, or answered inside a pause.
 2. **Fish and a tuned simple detector were level on accuracy.** On fresh clips with every setting locked beforehand, Fish ATD got {c('atd', 'pass_total')} and tuned Silero {c('silero_tuned', 'pass_total')}. In the first test it was {g('atd', 'pass_total')} and {g('silero_tuned', 'pass_total')}. The order flipped, and one or two clips is not a real difference.
 3. **Fish replied about a second sooner.** Its reply began a median {s1(X2['reply_onset_ms_all']['median'])} after the caller's last sound in the second test, against {s1(cm('silero_tuned', 'reply_onset_ms_all'))} for tuned Silero (first test: {med('atd', 'reply_onset_ms_all')} and {med('silero_tuned', 'reply_onset_ms_all')}). Tuned Silero avoids answering inside a pause only by always waiting {tn['hangover_s']} s.
-4. **Fish went quiet slightly later when corrected:** {med('atd', 'cut_latency_ms')} against {med('silero_tuned', 'cut_latency_ms')} in the first test. About {S['median_ms'] / 1000:.2f} s of that is this Mac's compute time. Before compute they are close ({ab['decoded']['correction']['median_ms'] / 1000:.2f} s for Fish).
+4. **Fish went quiet later when corrected.** In the second test it took {s1(X2['cut_latency_ms']['median'])} against {s1(cm('silero_tuned', 'cut_latency_ms'))} for tuned Silero (first test: {med('atd', 'cut_latency_ms')} and {med('silero_tuned', 'cut_latency_ms')}). About {S['median_ms'] / 1000:.2f} s of Fish's time is this Mac's compute.
 
 ## Product decision
 
@@ -180,7 +181,7 @@ All systems answered inside a 3 s pause. Fish and tuned Silero each missed one o
 ## What this cannot tell you
 
 - **Synthetic voices.** Five voices with one take each. Quiet and noisy clips share the same recordings, so there are 5 independent examples per case in each test, not 10. The audio was checked by measurement and transcription; no person has listened to every clip.
-- **The tuned baseline was tuned on similar clips.** Voices and phrases differ between tuning and test, but the recipe is the same. The second test has new voices and the same wording and recipe. Fish was not tuned at all, so it may hold up better on unfamiliar audio. This was not tested.
+- **The tuned baseline was tuned on similar clips.** Voices and phrases differ between tuning and test, but the recipe is the same. The second test has new caller voices and the same wording and recipe. One of its bystander voices (`am_adam`, clips `c_nearby_quiet_3` and `c_nearby_noise_3`) is also a bystander in the tuning clips; tuned Silero failed one of those two clips. Fish was not tuned at all, so it may hold up better on unfamiliar audio. This was not tested.
 - **Its wait time suits this test.** The longest test pause equals the tuned 1.9 s wait. Longer pauses break it, as the 3 s check shows.
 - **Pause clips were spliced.** The silence sits inside one fluent sentence, so the voice does not trail off as a hesitating person's would. That may hurt systems that listen to intonation, such as Smart Turn and Fish.
 - **One microphone channel.** The nearby voice is a mixed-in quieter voice (−35 against −23 dBFS). This tests rejecting quiet background speech, not recognising who is speaking.

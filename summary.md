@@ -7,7 +7,7 @@ Run on 27 December 2026 on one MacBook Pro (M4 Pro, 24 GB), with synthetic deliv
 1. **Yes, a correct booking hides bad calls.** With stock Silero settings the booking ended up right in 40/45 calls in the first test and 40/45 in the second. Only 15/45 and 14/45 went right first time. In the rest, the agent stopped for a “mm-hm” or a nearby voice, or answered inside a pause.
 2. **Fish and a tuned simple detector were level on accuracy.** On fresh clips with every setting locked beforehand, Fish ATD got 43/45 and tuned Silero 42/45. In the first test it was 43/45 and 44/45. The order flipped, and one or two clips is not a real difference.
 3. **Fish replied about a second sooner.** Its reply began a median 1.19 s after the caller's last sound in the second test, against 2.26 s for tuned Silero (first test: 1.13 s and 2.26 s). Tuned Silero avoids answering inside a pause only by always waiting 1.9 s.
-4. **Fish went quiet slightly later when corrected:** 0.91 s against 0.72 s in the first test. About 0.14 s of that is this Mac's compute time. Before compute they are close (0.76 s for Fish).
+4. **Fish went quiet later when corrected.** In the second test it took 1.00 s against 0.72 s for tuned Silero (first test: 0.91 s and 0.72 s). About 0.14 s of Fish's time is this Mac's compute.
 
 ## Product decision
 
@@ -179,7 +179,7 @@ All systems answered inside a 3 s pause. Fish and tuned Silero each missed one o
 ## What this cannot tell you
 
 - **Synthetic voices.** Five voices with one take each. Quiet and noisy clips share the same recordings, so there are 5 independent examples per case in each test, not 10. The audio was checked by measurement and transcription; no person has listened to every clip.
-- **The tuned baseline was tuned on similar clips.** Voices and phrases differ between tuning and test, but the recipe is the same. The second test has new voices and the same wording and recipe. Fish was not tuned at all, so it may hold up better on unfamiliar audio. This was not tested.
+- **The tuned baseline was tuned on similar clips.** Voices and phrases differ between tuning and test, but the recipe is the same. The second test has new caller voices and the same wording and recipe. One of its bystander voices (`am_adam`, clips `c_nearby_quiet_3` and `c_nearby_noise_3`) is also a bystander in the tuning clips; tuned Silero failed one of those two clips. Fish was not tuned at all, so it may hold up better on unfamiliar audio. This was not tested.
 - **Its wait time suits this test.** The longest test pause equals the tuned 1.9 s wait. Longer pauses break it, as the 3 s check shows.
 - **Pause clips were spliced.** The silence sits inside one fluent sentence, so the voice does not trail off as a hesitating person's would. That may hurt systems that listen to intonation, such as Smart Turn and Fish.
 - **One microphone channel.** The nearby voice is a mixed-in quieter voice (−35 against −23 dBFS). This tests rejecting quiet background speech, not recognising who is speaking.
