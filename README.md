@@ -2,13 +2,14 @@
 
 Does a correct booking hide a bad call? This folder tests Fish Audio's open turn detector (Realtime1-Mini-ATD) against Silero VAD and Pipecat Smart Turn on two sets of 45 synthetic delivery-rescheduling clips. Everything ran locally on one Mac on 27 December 2026, with synthetic voices and no paid service. This is an independent test, not affiliated with Fish Audio, Silero or Pipecat.
 
-**Start here:** [`summary.md`](summary.md) has the counts, limits and product decision. See and hear every call on the [live dashboard](https://fish-turn-taking-eval.vercel.app), or open `site/index.html` in a browser.
+**Start here:** [`summary.md`](summary.md) has the counts, limits and product decision. See and hear every call on the [live dashboard](https://fish-turn-taking-eval.vercel.app), or open `site/index.html` in a browser. The short interactive version is [on my website](https://www.omumrania.com/blog/voice-agent-turn-taking).
 
 ## What is here
 
 | Path | Contents |
 |---|---|
 | `summary.md` | Findings and limits |
+| `DECISIONS.md` | Every key decision in order: why, the alternatives, the impact |
 | `site/` | The dashboard: every trial, playable, with timelines |
 | `runs.csv`, `confirm_runs.csv` | First test: 180 rows (45 clips × 4 systems). Second test: 225, because Fish's fixed-time repeat adds 45 (`atd_fixed`). Failures kept, N/A marked |
 | `pairs.csv` | One row per clip, stock Silero, tuned Silero and Fish side by side |
