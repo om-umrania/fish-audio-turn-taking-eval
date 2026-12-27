@@ -206,7 +206,7 @@ How this project was decided, from the first brief to close-out. Times are India
 ## What to carry forward
 
 - **Keep:** Lock the settings before looking at results. It is what made the final numbers trustworthy.
-- **Keep:** Have someone else check the work. Five failed checks caught errors that the builder had missed.
+- **Keep:** Have someone else check the work. Six failed checks caught errors that the builder had missed.
 - **Change:** Tune the baseline properly before running the new system, so that no second test is needed.
 - **Change:** Name whose result a number is every time it appears.
 - **Open:** Real phone calls, longer pauses and Indian English were not tested. They could reverse the result.
