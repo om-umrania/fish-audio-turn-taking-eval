@@ -82,7 +82,7 @@ The two checks rebuild the result tables from the logs. They do not recompute fo
 
 Reruns can differ slightly, because the simulated clock includes measured compute time. In 7 repeats, one Smart Turn call (`pause_noise_3`) ended without a booking 3 times. Its pass or fail did not change.
 
-**About the hash files.** `evidence/confirm_frozen_before_run.sha256` lists the files locked before the second test, and the first two commits show the order. Only `code/run.py` changed after that, to add the fixed-time mode (second commit). The two older hash files are from the first test. Several files they list changed later: clip details were corrected in the JSON files, and scripts were edited. The test audio did not change.
+**About the hash files.** `evidence/confirm_frozen_before_run.sha256` lists the files locked before the second test, and the first two commits show the order. Two of them changed after that, both in the second commit: `code/run.py` gained the fixed-time mode, and the rules file gained its amendment. The two older hash files are from the first test. Several files they list changed later: clip details were corrected in the JSON files, and scripts were edited. The test audio did not change.
 
 The clips are included, so they do not need rebuilding. To rebuild them, also download the [Kokoro model and voices](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) into `$TT_WORK/models` and run `$PY make_cases.py` (or `$PY make_cases.py confirm`). A rebuild gave identical hashes for all 95 clips of the first test. The “mm-hm” recordings in `audio/source` came from a second environment (`config/requirements-ack.txt`, `ack_*.py`); that step was not rerun to check it repeats exactly.
 
