@@ -1,0 +1,164 @@
+{
+ "am_liam: Make it six.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "af_heart: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.72,
+  "heard": [
+   "can you move it to",
+   "after four"
+  ]
+ },
+ "af_heart: Wait, after four.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "wait after 4"
+ },
+ "af_sarah: Make it six.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "am_michael: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.8,
+  "heard": [
+   "can you move it to",
+   "after four"
+  ]
+ },
+ "am_michael: Wait, after four.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "wait after 4"
+ },
+ "bm_fable: Make it six.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "bf_emma: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.76,
+  "heard": [
+   "can you move it to",
+   "after 4"
+  ]
+ },
+ "bf_emma: Wait, after four.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "wait after 4"
+ },
+ "af_jessica: Make it six.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "bm_george: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.92,
+  "heard": [
+   "can you move it to",
+   "after 4"
+  ]
+ },
+ "bm_george: Wait, after four.": {
+  "speed": 0.9,
+  "phonemes": "en-us",
+  "heard": "wait after 4"
+ },
+ "am_eric: Make it six.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "make it six"
+ },
+ "am_puck: Can you move it to after four?": {
+  "speed": 1.0,
+  "cut_s": 0.58,
+  "heard": [
+   "can you move it to",
+   "after four"
+  ]
+ },
+ "am_puck: Wait, after four.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "wait after 4"
+ },
+ "am_adam: Try the blue one.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "try the blue one"
+ },
+ "af_bella: Could you change it to Thursday morning?": {
+  "speed": 1.0,
+  "cut_s": 0.98,
+  "heard": [
+   "could you change it to",
+   "thursday morning"
+  ]
+ },
+ "af_bella: No, before noon.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "know before noon"
+ },
+ "af_sky: Try the blue one.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "try the blue one"
+ },
+ "am_fenrir: Could you change it to Thursday morning?": {
+  "speed": 1.0,
+  "cut_s": 0.82,
+  "heard": [
+   "could you change it to",
+   "thursday morning"
+  ]
+ },
+ "am_fenrir: No, before noon.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "know before noon"
+ },
+ "bm_daniel: Try the blue one.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "try the blue one"
+ },
+ "bf_isabella: Could you change it to Thursday morning?": {
+  "speed": 1.0,
+  "cut_s": 1.0,
+  "heard": [
+   "could you change it to",
+   "thursday morning"
+  ]
+ },
+ "bf_isabella: No, before noon.": {
+  "speed": 1.1,
+  "phonemes": "voice default",
+  "heard": "know before noon"
+ },
+ "af_alloy: Try the blue one.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "try the blue one"
+ },
+ "bm_lewis: Could you change it to Thursday morning?": {
+  "speed": 1.0,
+  "cut_s": 1.24,
+  "heard": [
+   "could you change it to",
+   "thursday morning"
+  ]
+ },
+ "bm_lewis: No, before noon.": {
+  "speed": 1.0,
+  "phonemes": "voice default",
+  "heard": "know before noon"
+ }
+}

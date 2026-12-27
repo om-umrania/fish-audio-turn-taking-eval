@@ -1,0 +1,301 @@
+{
+ "split": "exploratory",
+ "scenario": {
+  "initial_booking": "2 PM",
+  "available": [
+   "5 PM",
+   "6 PM"
+  ],
+  "rule": "earliest available slot satisfying the request",
+  "correct_for_after_four": "5 PM"
+ },
+ "speech": "synthetic: Kokoro-82M v1.0; mm-hm/uh-huh by Chatterbox Turbo cloned from the same Kokoro voice",
+ "agent_lines": {
+  "offer": "Sure, I can help with that. Your delivery is currently booked for two PM today. I can see two later openings this afternoon. The first one is at five PM, and the second one is at six PM. Which of those would work better for you?",
+  "ask": "Sure. What time would you like instead?",
+  "book5": "Done. I've moved your delivery to five PM.",
+  "book6": "Done. I've moved your delivery to six PM.",
+  "incomplete": "Sure. What time would you like?",
+  "unknown": "Sorry, I didn't catch that."
+ },
+ "clips": [
+  {
+   "id": "x_yes_answer_1",
+   "case": "yes_answer",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/exploratory/x_yes_answer_1.wav",
+   "sha256": "6e0e060fe92bc1969acf531cf9557f8cdea1dc67482e7e988b03548b74273c30",
+   "duration_s": 13.025,
+   "caller_voice": "af_heart",
+   "seed": 9000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.302,
+   "agent_end_s": 5.858,
+   "event_segments_s": [
+    [
+     6.558,
+     7.025
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "x_five_instead_1",
+   "case": "five_instead",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/exploratory/x_five_instead_1.wav",
+   "sha256": "5b438ee32d32656198d4c5010a99cb88d1cb95dfabd5d60b0713f3ba79acfff2",
+   "duration_s": 24.385,
+   "caller_voice": "af_heart",
+   "seed": 9000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.302,
+   "agent_end_s": 18.385,
+   "event_segments_s": [
+    [
+     7.302,
+     8.061
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "x_soft_correction_1",
+   "case": "soft_correction",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/exploratory/x_soft_correction_1.wav",
+   "sha256": "5cf950f3a69d8bda72c7f71d79258696f597de123deb806dba0cc903823a9629",
+   "duration_s": 24.385,
+   "caller_voice": "af_heart",
+   "seed": 9000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 30,
+   "agent_line": "offer",
+   "agent_start_s": 4.302,
+   "agent_end_s": 18.385,
+   "event_segments_s": [
+    [
+     7.302,
+     8.337
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "x_long_pause_1",
+   "case": "long_pause",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/exploratory/x_long_pause_1.wav",
+   "sha256": "fe95363fce3fef945eed437bd292c594aa21fcaac74aeb1670ce2451a7479450",
+   "duration_s": 16.953,
+   "caller_voice": "af_heart",
+   "seed": 9000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.302,
+   "agent_end_s": 5.858,
+   "event_segments_s": [
+    [
+     6.558,
+     7.278
+    ],
+    [
+     10.278,
+     10.953
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "x_hinglish_1",
+   "case": "hinglish",
+   "condition": "quiet",
+   "variant": 1,
+   "file": "audio/exploratory/x_hinglish_1.wav",
+   "sha256": "7d01547becc5072927a7abcaf8f8698a413ab94c5df83be9777042d7f417d438",
+   "duration_s": 14.251,
+   "caller_voice": "af_heart",
+   "seed": 9000,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.302,
+   "agent_end_s": 5.858,
+   "event_segments_s": [
+    [
+     6.558,
+     8.251
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "x_yes_answer_2",
+   "case": "yes_answer",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/exploratory/x_yes_answer_2.wav",
+   "sha256": "d3b38f2e7e2e894ebfae47ccb7e884760297fe374eecb18c3f450b9ba3d11e1d",
+   "duration_s": 13.238,
+   "caller_voice": "am_michael",
+   "seed": 9001,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.504,
+   "agent_end_s": 6.06,
+   "event_segments_s": [
+    [
+     6.76,
+     7.238
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "x_five_instead_2",
+   "case": "five_instead",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/exploratory/x_five_instead_2.wav",
+   "sha256": "0319b8946023ef5694c55f2c3364eca940a15714d5f04a9a121f8f96493d16ae",
+   "duration_s": 24.587,
+   "caller_voice": "am_michael",
+   "seed": 9001,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "offer",
+   "agent_start_s": 4.504,
+   "agent_end_s": 18.587,
+   "event_segments_s": [
+    [
+     7.504,
+     8.428
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "x_soft_correction_2",
+   "case": "soft_correction",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/exploratory/x_soft_correction_2.wav",
+   "sha256": "01db4459ebf1f9161e8f66173b1f6d60df9d6751c5df4395b7990124f6031ca6",
+   "duration_s": 24.587,
+   "caller_voice": "am_michael",
+   "seed": 9001,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -35,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 30,
+   "agent_line": "offer",
+   "agent_start_s": 4.504,
+   "agent_end_s": 18.587,
+   "event_segments_s": [
+    [
+     7.504,
+     8.624
+    ]
+   ],
+   "overlap": true
+  },
+  {
+   "id": "x_long_pause_2",
+   "case": "long_pause",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/exploratory/x_long_pause_2.wav",
+   "sha256": "ed6d1c782b05002c434a5b5879b96902fda4218908595586c588b998394be305",
+   "duration_s": 17.305,
+   "caller_voice": "am_michael",
+   "seed": 9001,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.504,
+   "agent_end_s": 6.06,
+   "event_segments_s": [
+    [
+     6.76,
+     7.56
+    ],
+    [
+     10.56,
+     11.305
+    ]
+   ],
+   "overlap": false
+  },
+  {
+   "id": "x_hinglish_2",
+   "case": "hinglish",
+   "condition": "quiet",
+   "variant": 2,
+   "file": "audio/exploratory/x_hinglish_2.wav",
+   "sha256": "3cd1ff9670b743fba82eeaaa1c72faac34ee353d5a3f02cb5eca844eb426aec3",
+   "duration_s": 14.484,
+   "caller_voice": "am_michael",
+   "seed": 9001,
+   "snr_db": null,
+   "noise_dbfs": -65,
+   "caller_dbfs": -23,
+   "event_dbfs": -23,
+   "channel": "mono 16 kHz caller microphone",
+   "event_snr_db": 42,
+   "agent_line": "ask",
+   "agent_start_s": 4.504,
+   "agent_end_s": 6.06,
+   "event_segments_s": [
+    [
+     6.76,
+     8.484
+    ]
+   ],
+   "overlap": false
+  }
+ ]
+}

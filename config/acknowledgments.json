@@ -1,0 +1,429 @@
+{
+ "model": "mlx-community/chatterbox-turbo-4bit@c63817725071d7b5269c7b558772d6e8cbf59cec",
+ "rule": "Choose each caller's acknowledgment by blind transcription, never by detector output.\nRule: transcript is exactly mm-hmm / uh-huh; then length closest to 0.7 s.",
+ "picked": {
+  "af_heart": {
+   "seed": 1,
+   "transcript": "Mm-hmm.",
+   "seconds": 1.041,
+   "candidates": [
+    [
+     0,
+     "Mm-hmm.",
+     1.646
+    ],
+    [
+     1,
+     "Mm-hmm.",
+     1.041
+    ],
+    [
+     2,
+     "Mm-hmm. Mm.",
+     1.325
+    ],
+    [
+     3,
+     "Mm-hmm.",
+     1.339
+    ],
+    [
+     4,
+     "Mm-hmm.",
+     1.126
+    ],
+    [
+     5,
+     "Mm-hmm.",
+     1.059
+    ],
+    [
+     6,
+     "Mmhmm.",
+     1.177
+    ],
+    [
+     7,
+     "Mm-hmm.",
+     1.081
+    ]
+   ]
+  },
+  "am_michael": {
+   "seed": 2,
+   "transcript": "Mm-hmm.",
+   "seconds": 0.748,
+   "candidates": [
+    [
+     0,
+     "Mm-hmm.",
+     1.368
+    ],
+    [
+     1,
+     "Mm-hmm.",
+     0.801
+    ],
+    [
+     2,
+     "Mm-hmm.",
+     0.748
+    ],
+    [
+     3,
+     "Mmm, mmm.",
+     1.335
+    ],
+    [
+     4,
+     "Mm-hmm.",
+     0.762
+    ],
+    [
+     5,
+     "Mmm, mmm.",
+     1.342
+    ],
+    [
+     6,
+     "Mm-hmm.",
+     1.395
+    ],
+    [
+     7,
+     "Mm-hmm.",
+     0.915
+    ]
+   ]
+  },
+  "bf_emma": {
+   "seed": 2,
+   "transcript": "Mm-hmm.",
+   "seconds": 0.575,
+   "candidates": [
+    [
+     0,
+     "Mmm. Mmm.",
+     1.714
+    ],
+    [
+     1,
+     "Mm-hmm.",
+     1.317
+    ],
+    [
+     2,
+     "Mm-hmm.",
+     0.575
+    ],
+    [
+     3,
+     "Mm-hmm. Ee!",
+     1.659
+    ],
+    [
+     4,
+     "Is it?",
+     1.202
+    ],
+    [
+     5,
+     "Mm-hmm. Mm!",
+     1.441
+    ],
+    [
+     6,
+     "Mm-hmm.",
+     1.261
+    ],
+    [
+     7,
+     "Mm-hmm. Duskinium.",
+     1.374
+    ]
+   ]
+  },
+  "bm_george": {
+   "seed": 3,
+   "transcript": "Mm-hmm.",
+   "seconds": 0.866,
+   "candidates": [
+    [
+     0,
+     "Mm-hmm.",
+     1.745
+    ],
+    [
+     1,
+     "Mm-hmm. Mm-mm.",
+     1.787
+    ],
+    [
+     2,
+     "Mm-hmm. Mm-hmm.",
+     1.564
+    ],
+    [
+     3,
+     "Mm-hmm.",
+     0.866
+    ],
+    [
+     4,
+     "Mmm. Mmm.",
+     1.441
+    ],
+    [
+     5,
+     "Mm-hmm",
+     1.242
+    ],
+    [
+     6,
+     "Mmm, mmm.",
+     1.794
+    ],
+    [
+     7,
+     "Mm-hmm.",
+     1.123
+    ]
+   ]
+  },
+  "am_puck": {
+   "seed": 3,
+   "transcript": "Mm-hmm.",
+   "seconds": 0.687,
+   "candidates": [
+    [
+     0,
+     "Mm-hmm.",
+     1.17
+    ],
+    [
+     1,
+     "Mm-hmm.",
+     0.752
+    ],
+    [
+     2,
+     "Mm-hmm.",
+     0.971
+    ],
+    [
+     3,
+     "Mm-hmm.",
+     0.687
+    ],
+    [
+     4,
+     "Mm-hmm, dahamta.",
+     1.444
+    ],
+    [
+     5,
+     "Nihoom. Das topic.",
+     1.795
+    ],
+    [
+     6,
+     "Mm-hmm. Mm.",
+     1.446
+    ],
+    [
+     7,
+     "Mm-hmm. Mm.",
+     0.973
+    ]
+   ]
+  },
+  "af_bella": {
+   "seed": 3,
+   "transcript": "Uh-huh.",
+   "seconds": 0.698,
+   "candidates": [
+    [
+     0,
+     "Uh-huh.",
+     0.301
+    ],
+    [
+     1,
+     "Uh huh. Uh huh?",
+     1.384
+    ],
+    [
+     2,
+     "Uh-huh.",
+     0.443
+    ],
+    [
+     3,
+     "Uh-huh.",
+     0.698
+    ],
+    [
+     4,
+     "Uh-huh.",
+     0.391
+    ],
+    [
+     5,
+     "Uh-huh.",
+     0.31
+    ],
+    [
+     6,
+     "Uh huh, uh huh.",
+     1.313
+    ],
+    [
+     7,
+     "Uh-huh.",
+     0.817
+    ]
+   ]
+  },
+  "am_fenrir": {
+   "seed": 7,
+   "transcript": "uh-huh",
+   "seconds": 0.667,
+   "candidates": [
+    [
+     0,
+     "uh-huh",
+     0.444
+    ],
+    [
+     1,
+     "Aha!",
+     0.41
+    ],
+    [
+     2,
+     "Uh-huh.",
+     1.169
+    ],
+    [
+     3,
+     "Aha!",
+     0.567
+    ],
+    [
+     4,
+     "Uh-huh. Tien zou yi?",
+     1.688
+    ],
+    [
+     5,
+     "Uh-huh.",
+     0.423
+    ],
+    [
+     6,
+     "Aha.",
+     0.479
+    ],
+    [
+     7,
+     "uh-huh",
+     0.667
+    ]
+   ]
+  },
+  "bf_isabella": {
+   "seed": 6,
+   "transcript": "Uh-huh.",
+   "seconds": 0.646,
+   "candidates": [
+    [
+     0,
+     "Aha.",
+     0.398
+    ],
+    [
+     1,
+     "Aha. Aha.",
+     1.278
+    ],
+    [
+     2,
+     "Uh-huh. Huh!",
+     1.493
+    ],
+    [
+     3,
+     "Aha.",
+     0.356
+    ],
+    [
+     4,
+     "Uh-huh.",
+     0.97
+    ],
+    [
+     5,
+     "Uh-huh.",
+     0.355
+    ],
+    [
+     6,
+     "Uh-huh.",
+     0.646
+    ],
+    [
+     7,
+     "Uh-huh.",
+     0.466
+    ]
+   ]
+  },
+  "bm_lewis": {
+   "seed": 7,
+   "transcript": "Uh-huh.",
+   "seconds": 0.35,
+   "candidates": [
+    [
+     0,
+     "Uh-huh.",
+     0.279
+    ],
+    [
+     1,
+     "Aha.",
+     0.35
+    ],
+    [
+     2,
+     "uh-huh",
+     1.282
+    ],
+    [
+     3,
+     "Uh-huh, uh-huh.",
+     1.074
+    ],
+    [
+     4,
+     "uh-huh",
+     0.294
+    ],
+    [
+     5,
+     "Aha.",
+     0.354
+    ],
+    [
+     6,
+     "Uh-huh.",
+     0.328
+    ],
+    [
+     7,
+     "Uh-huh.",
+     0.35
+    ]
+   ]
+  }
+ }
+}

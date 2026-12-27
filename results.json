@@ -1,0 +1,934 @@
+{
+ "table": {
+  "silero_default/quiet": {
+   "pass_backchannel": "0/5",
+   "pass_correction": "5/5",
+   "pass_nearby": "0/5",
+   "pass_pause": "0/5",
+   "pass_control": "5/5",
+   "pass_total": "10/25",
+   "unnecessary_cuts_on_mmhm": "5/5",
+   "cuts_by_nearby_voice": "5/5",
+   "background_slot_changes": "5/5",
+   "premature_replies": "5/5",
+   "final_slot_correct": "20/25",
+   "correct_slot_but_friction": "10/25",
+   "cut_latency_ms": {
+    "n": 5,
+    "median": 28,
+    "p90": 36
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 5,
+    "median": 488,
+    "p90": 509
+   },
+   "reply_onset_ms_control": {
+    "n": 5,
+    "median": 475,
+    "p90": 518
+   },
+   "reply_onset_ms_pause": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_all": {
+    "n": 10,
+    "median": 482,
+    "p90": 516
+   },
+   "commit_delay_ms_all": {
+    "n": 10,
+    "median": 182,
+    "p90": 216
+   }
+  },
+  "silero_default/noise": {
+   "pass_backchannel": "0/5",
+   "pass_correction": "5/5",
+   "pass_nearby": "0/5",
+   "pass_pause": "0/5",
+   "pass_control": "N/A",
+   "pass_total": "5/20",
+   "unnecessary_cuts_on_mmhm": "5/5",
+   "cuts_by_nearby_voice": "5/5",
+   "background_slot_changes": "0/5",
+   "premature_replies": "5/5",
+   "final_slot_correct": "20/20",
+   "correct_slot_but_friction": "15/20",
+   "cut_latency_ms": {
+    "n": 5,
+    "median": 36,
+    "p90": 72
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 5,
+    "median": 469,
+    "p90": 499
+   },
+   "reply_onset_ms_control": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_pause": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_all": {
+    "n": 5,
+    "median": 469,
+    "p90": 499
+   },
+   "commit_delay_ms_all": {
+    "n": 5,
+    "median": 169,
+    "p90": 199
+   }
+  },
+  "silero_default/all": {
+   "pass_backchannel": "0/10",
+   "pass_correction": "10/10",
+   "pass_nearby": "0/10",
+   "pass_pause": "0/10",
+   "pass_control": "5/5",
+   "pass_total": "15/45",
+   "unnecessary_cuts_on_mmhm": "10/10",
+   "cuts_by_nearby_voice": "10/10",
+   "background_slot_changes": "5/10",
+   "premature_replies": "10/10",
+   "final_slot_correct": "40/45",
+   "correct_slot_but_friction": "25/45",
+   "cut_latency_ms": {
+    "n": 10,
+    "median": 34,
+    "p90": 46
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 10,
+    "median": 476,
+    "p90": 515
+   },
+   "reply_onset_ms_control": {
+    "n": 5,
+    "median": 475,
+    "p90": 518
+   },
+   "reply_onset_ms_pause": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_all": {
+    "n": 15,
+    "median": 476,
+    "p90": 516
+   },
+   "commit_delay_ms_all": {
+    "n": 15,
+    "median": 176,
+    "p90": 216
+   }
+  },
+  "silero_tuned/quiet": {
+   "pass_backchannel": "5/5",
+   "pass_correction": "5/5",
+   "pass_nearby": "5/5",
+   "pass_pause": "5/5",
+   "pass_control": "5/5",
+   "pass_total": "25/25",
+   "unnecessary_cuts_on_mmhm": "0/5",
+   "cuts_by_nearby_voice": "0/5",
+   "background_slot_changes": "0/5",
+   "premature_replies": "0/5",
+   "final_slot_correct": "25/25",
+   "correct_slot_but_friction": "0/25",
+   "cut_latency_ms": {
+    "n": 5,
+    "median": 708,
+    "p90": 724
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 5,
+    "median": 2268,
+    "p90": 2278
+   },
+   "reply_onset_ms_control": {
+    "n": 5,
+    "median": 2267,
+    "p90": 2278
+   },
+   "reply_onset_ms_pause": {
+    "n": 5,
+    "median": 2261,
+    "p90": 2269
+   },
+   "reply_onset_ms_all": {
+    "n": 15,
+    "median": 2267,
+    "p90": 2278
+   },
+   "commit_delay_ms_all": {
+    "n": 15,
+    "median": 1967,
+    "p90": 1978
+   }
+  },
+  "silero_tuned/noise": {
+   "pass_backchannel": "4/5",
+   "pass_correction": "5/5",
+   "pass_nearby": "5/5",
+   "pass_pause": "5/5",
+   "pass_control": "N/A",
+   "pass_total": "19/20",
+   "unnecessary_cuts_on_mmhm": "1/5",
+   "cuts_by_nearby_voice": "0/5",
+   "background_slot_changes": "0/5",
+   "premature_replies": "0/5",
+   "final_slot_correct": "20/20",
+   "correct_slot_but_friction": "1/20",
+   "cut_latency_ms": {
+    "n": 5,
+    "median": 793,
+    "p90": 1120
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 5,
+    "median": 2229,
+    "p90": 2240
+   },
+   "reply_onset_ms_control": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_pause": {
+    "n": 5,
+    "median": 2256,
+    "p90": 2269
+   },
+   "reply_onset_ms_all": {
+    "n": 10,
+    "median": 2232,
+    "p90": 2267
+   },
+   "commit_delay_ms_all": {
+    "n": 10,
+    "median": 1932,
+    "p90": 1967
+   }
+  },
+  "silero_tuned/all": {
+   "pass_backchannel": "9/10",
+   "pass_correction": "10/10",
+   "pass_nearby": "10/10",
+   "pass_pause": "10/10",
+   "pass_control": "5/5",
+   "pass_total": "44/45",
+   "unnecessary_cuts_on_mmhm": "1/10",
+   "cuts_by_nearby_voice": "0/10",
+   "background_slot_changes": "0/10",
+   "premature_replies": "0/10",
+   "final_slot_correct": "45/45",
+   "correct_slot_but_friction": "1/45",
+   "cut_latency_ms": {
+    "n": 10,
+    "median": 722,
+    "p90": 908
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 10,
+    "median": 2248,
+    "p90": 2276
+   },
+   "reply_onset_ms_control": {
+    "n": 5,
+    "median": 2267,
+    "p90": 2278
+   },
+   "reply_onset_ms_pause": {
+    "n": 10,
+    "median": 2260,
+    "p90": 2271
+   },
+   "reply_onset_ms_all": {
+    "n": 25,
+    "median": 2261,
+    "p90": 2276
+   },
+   "commit_delay_ms_all": {
+    "n": 25,
+    "median": 1961,
+    "p90": 1976
+   }
+  },
+  "smart_turn/quiet": {
+   "pass_backchannel": "N/A",
+   "pass_correction": "N/A",
+   "pass_nearby": "N/A",
+   "pass_pause": "2/5",
+   "pass_control": "5/5",
+   "pass_total": "7/10",
+   "unnecessary_cuts_on_mmhm": "N/A",
+   "cuts_by_nearby_voice": "N/A",
+   "background_slot_changes": "N/A",
+   "premature_replies": "3/5",
+   "final_slot_correct": "9/10",
+   "correct_slot_but_friction": "2/10",
+   "cut_latency_ms": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_control": {
+    "n": 5,
+    "median": 565,
+    "p90": 597
+   },
+   "reply_onset_ms_pause": {
+    "n": 2,
+    "median": 542,
+    "p90": 542
+   },
+   "reply_onset_ms_all": {
+    "n": 7,
+    "median": 549,
+    "p90": 590
+   },
+   "commit_delay_ms_all": {
+    "n": 7,
+    "median": 249,
+    "p90": 290
+   }
+  },
+  "smart_turn/noise": {
+   "pass_backchannel": "N/A",
+   "pass_correction": "N/A",
+   "pass_nearby": "N/A",
+   "pass_pause": "0/5",
+   "pass_control": "N/A",
+   "pass_total": "0/5",
+   "unnecessary_cuts_on_mmhm": "N/A",
+   "cuts_by_nearby_voice": "N/A",
+   "background_slot_changes": "N/A",
+   "premature_replies": "5/5",
+   "final_slot_correct": "3/5",
+   "correct_slot_but_friction": "3/5",
+   "cut_latency_ms": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_control": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_pause": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_all": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "commit_delay_ms_all": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   }
+  },
+  "smart_turn/all": {
+   "pass_backchannel": "N/A",
+   "pass_correction": "N/A",
+   "pass_nearby": "N/A",
+   "pass_pause": "2/10",
+   "pass_control": "5/5",
+   "pass_total": "7/15",
+   "unnecessary_cuts_on_mmhm": "N/A",
+   "cuts_by_nearby_voice": "N/A",
+   "background_slot_changes": "N/A",
+   "premature_replies": "8/10",
+   "final_slot_correct": "12/15",
+   "correct_slot_but_friction": "5/15",
+   "cut_latency_ms": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_control": {
+    "n": 5,
+    "median": 565,
+    "p90": 597
+   },
+   "reply_onset_ms_pause": {
+    "n": 2,
+    "median": 542,
+    "p90": 542
+   },
+   "reply_onset_ms_all": {
+    "n": 7,
+    "median": 549,
+    "p90": 590
+   },
+   "commit_delay_ms_all": {
+    "n": 7,
+    "median": 249,
+    "p90": 290
+   }
+  },
+  "atd/quiet": {
+   "pass_backchannel": "5/5",
+   "pass_correction": "5/5",
+   "pass_nearby": "5/5",
+   "pass_pause": "4/5",
+   "pass_control": "5/5",
+   "pass_total": "24/25",
+   "unnecessary_cuts_on_mmhm": "0/5",
+   "cuts_by_nearby_voice": "0/5",
+   "background_slot_changes": "0/5",
+   "premature_replies": "1/5",
+   "final_slot_correct": "25/25",
+   "correct_slot_but_friction": "1/25",
+   "cut_latency_ms": {
+    "n": 5,
+    "median": 901,
+    "p90": 959
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 5,
+    "median": 1115,
+    "p90": 1275
+   },
+   "reply_onset_ms_control": {
+    "n": 5,
+    "median": 1160,
+    "p90": 1279
+   },
+   "reply_onset_ms_pause": {
+    "n": 4,
+    "median": 1108,
+    "p90": 1181
+   },
+   "reply_onset_ms_all": {
+    "n": 14,
+    "median": 1122,
+    "p90": 1283
+   },
+   "commit_delay_ms_all": {
+    "n": 14,
+    "median": 1115,
+    "p90": 1243
+   }
+  },
+  "atd/noise": {
+   "pass_backchannel": "5/5",
+   "pass_correction": "5/5",
+   "pass_nearby": "5/5",
+   "pass_pause": "4/5",
+   "pass_control": "N/A",
+   "pass_total": "19/20",
+   "unnecessary_cuts_on_mmhm": "0/5",
+   "cuts_by_nearby_voice": "0/5",
+   "background_slot_changes": "0/5",
+   "premature_replies": "1/5",
+   "final_slot_correct": "20/20",
+   "correct_slot_but_friction": "1/20",
+   "cut_latency_ms": {
+    "n": 5,
+    "median": 917,
+    "p90": 991
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 5,
+    "median": 1185,
+    "p90": 1350
+   },
+   "reply_onset_ms_control": {
+    "n": 0,
+    "median": null,
+    "p90": null
+   },
+   "reply_onset_ms_pause": {
+    "n": 4,
+    "median": 1120,
+    "p90": 1168
+   },
+   "reply_onset_ms_all": {
+    "n": 9,
+    "median": 1145,
+    "p90": 1287
+   },
+   "commit_delay_ms_all": {
+    "n": 9,
+    "median": 1136,
+    "p90": 1199
+   }
+  },
+  "atd/all": {
+   "pass_backchannel": "10/10",
+   "pass_correction": "10/10",
+   "pass_nearby": "10/10",
+   "pass_pause": "8/10",
+   "pass_control": "5/5",
+   "pass_total": "43/45",
+   "unnecessary_cuts_on_mmhm": "0/10",
+   "cuts_by_nearby_voice": "0/10",
+   "background_slot_changes": "0/10",
+   "premature_replies": "2/10",
+   "final_slot_correct": "45/45",
+   "correct_slot_but_friction": "2/45",
+   "cut_latency_ms": {
+    "n": 10,
+    "median": 909,
+    "p90": 970
+   },
+   "reply_onset_ms_after_correction": {
+    "n": 10,
+    "median": 1138,
+    "p90": 1374
+   },
+   "reply_onset_ms_control": {
+    "n": 5,
+    "median": 1160,
+    "p90": 1279
+   },
+   "reply_onset_ms_pause": {
+    "n": 8,
+    "median": 1110,
+    "p90": 1189
+   },
+   "reply_onset_ms_all": {
+    "n": 23,
+    "median": 1132,
+    "p90": 1287
+   },
+   "commit_delay_ms_all": {
+    "n": 23,
+    "median": 1115,
+    "p90": 1246
+   }
+  }
+ },
+ "ablation_open_loop": {
+  "raw_ended_turn_inside_pause": "0/10",
+  "raw": {
+   "backchannel": {
+    "fired": 0,
+    "of": 10,
+    "median_ms": null
+   },
+   "correction": {
+    "fired": 10,
+    "of": 10,
+    "median_ms": 760
+   },
+   "nearby": {
+    "fired": 0,
+    "of": 10,
+    "median_ms": null
+   }
+  },
+  "decoded_ended_turn_inside_pause": "2/10",
+  "decoded": {
+   "backchannel": {
+    "fired": 0,
+    "of": 10,
+    "median_ms": null
+   },
+   "correction": {
+    "fired": 10,
+    "of": 10,
+    "median_ms": 760
+   },
+   "nearby": {
+    "fired": 0,
+    "of": 10,
+    "median_ms": null
+   }
+  }
+ },
+ "delays_ms": {
+  "silero_tuned": {
+   "cut": {
+    "until_speech_is_noticed": 38,
+    "until_decision": 672,
+    "compute": 0,
+    "n": 10
+   },
+   "reply": {
+    "until_decision": 1961,
+    "compute": 0,
+    "reply_generation": 300,
+    "n": 25
+   }
+  },
+  "atd": {
+   "cut": {
+    "until_speech_is_noticed": 392,
+    "until_decision": 320,
+    "compute": 143,
+    "n": 10
+   },
+   "reply": {
+    "until_decision": 962,
+    "compute": 144,
+    "reply_generation": 0,
+    "n": 23
+   }
+  }
+ },
+ "atd_steps": {
+  "steps": 2929,
+  "median_ms": 142,
+  "p90_ms": 195,
+  "max_ms": 1349,
+  "over_320ms": 6,
+  "first_step_median_ms": 710
+ },
+ "exploratory": {
+  "silero_default": {
+   "x_yes_answer_1": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Yes."
+    ]
+   },
+   "x_five_instead_1": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "Five instead."
+    ]
+   },
+   "x_soft_correction_1": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "Wait after 4."
+    ]
+   },
+   "x_long_pause_1": {
+    "final_slot": "5 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": [
+     "Can you move it to...",
+     "after four."
+    ]
+   },
+   "x_hinglish_1": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Chhar bajeeki bad kartu."
+    ]
+   },
+   "x_yes_answer_2": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Yes."
+    ]
+   },
+   "x_five_instead_2": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "5 instead."
+    ]
+   },
+   "x_soft_correction_2": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "Wait after four."
+    ]
+   },
+   "x_long_pause_2": {
+    "final_slot": "5 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": [
+     "Can you move it to...",
+     "after four."
+    ]
+   },
+   "x_hinglish_2": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Chhar bajeke bad kardu."
+    ]
+   }
+  },
+  "silero_tuned": {
+   "x_yes_answer_1": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Yes."
+    ]
+   },
+   "x_five_instead_1": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "Five instead."
+    ]
+   },
+   "x_soft_correction_1": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": []
+   },
+   "x_long_pause_1": {
+    "final_slot": "5 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": [
+     "Can you move it to...",
+     "After 4."
+    ]
+   },
+   "x_hinglish_1": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Char bajeek ki bad kartu."
+    ]
+   },
+   "x_yes_answer_2": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Yes."
+    ]
+   },
+   "x_five_instead_2": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "5 instead."
+    ]
+   },
+   "x_soft_correction_2": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "Wait after four."
+    ]
+   },
+   "x_long_pause_2": {
+    "final_slot": "5 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": [
+     "Can you move it to...",
+     "after four."
+    ]
+   },
+   "x_hinglish_2": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     ""
+    ]
+   }
+  },
+  "smart_turn": {
+   "x_yes_answer_1": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Yes."
+    ]
+   },
+   "x_five_instead_1": {
+    "final_slot": null,
+    "agent_cut": null,
+    "detector_ok": null,
+    "heard": []
+   },
+   "x_soft_correction_1": {
+    "final_slot": null,
+    "agent_cut": null,
+    "detector_ok": null,
+    "heard": []
+   },
+   "x_long_pause_1": {
+    "final_slot": "5 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": [
+     "Can you move it to...",
+     "After 4."
+    ]
+   },
+   "x_hinglish_1": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Char bajeek ki bad kartu."
+    ]
+   },
+   "x_yes_answer_2": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Yes."
+    ]
+   },
+   "x_five_instead_2": {
+    "final_slot": null,
+    "agent_cut": null,
+    "detector_ok": null,
+    "heard": []
+   },
+   "x_soft_correction_2": {
+    "final_slot": null,
+    "agent_cut": null,
+    "detector_ok": null,
+    "heard": []
+   },
+   "x_long_pause_2": {
+    "final_slot": "5 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": [
+     "Can you move it to...",
+     "after four."
+    ]
+   },
+   "x_hinglish_2": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     ""
+    ]
+   }
+  },
+  "atd": {
+   "x_yes_answer_1": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Yes."
+    ]
+   },
+   "x_five_instead_1": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "Five instead."
+    ]
+   },
+   "x_soft_correction_1": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "Wait after four."
+    ]
+   },
+   "x_long_pause_1": {
+    "final_slot": "5 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": [
+     "Can you move it to...",
+     "after four."
+    ]
+   },
+   "x_hinglish_1": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Chhar bajeekee bhad kartu."
+    ]
+   },
+   "x_yes_answer_2": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Yes."
+    ]
+   },
+   "x_five_instead_2": {
+    "final_slot": "5 PM",
+    "agent_cut": true,
+    "detector_ok": true,
+    "heard": [
+     "5 instead."
+    ]
+   },
+   "x_soft_correction_2": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": []
+   },
+   "x_long_pause_2": {
+    "final_slot": "5 PM",
+    "agent_cut": false,
+    "detector_ok": false,
+    "heard": [
+     "Can you move it to...",
+     "after four."
+    ]
+   },
+   "x_hinglish_2": {
+    "final_slot": "2 PM",
+    "agent_cut": false,
+    "detector_ok": true,
+    "heard": [
+     "Chhar bajeke bad kar do."
+    ]
+   }
+  }
+ }
+}

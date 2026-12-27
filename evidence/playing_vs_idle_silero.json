@@ -1,0 +1,30 @@
+{
+ "note": "Same test as state_test.py for tuned Silero: the frozen setting needs 0.7 s of speech while the agent plays and 0.1 s while it is silent.",
+ "results": [
+  {
+   "clip": "backchannel_quiet_1",
+   "playing_opens_turn": false,
+   "idle_opens_turn": true
+  },
+  {
+   "clip": "backchannel_quiet_2",
+   "playing_opens_turn": false,
+   "idle_opens_turn": true
+  },
+  {
+   "clip": "backchannel_quiet_3",
+   "playing_opens_turn": false,
+   "idle_opens_turn": true
+  },
+  {
+   "clip": "backchannel_quiet_4",
+   "playing_opens_turn": false,
+   "idle_opens_turn": true
+  },
+  {
+   "clip": "backchannel_quiet_5",
+   "playing_opens_turn": false,
+   "idle_opens_turn": true
+  }
+ ]
+}

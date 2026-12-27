@@ -1,0 +1,152 @@
+[
+ {
+  "case": "backchannel",
+  "clips_checked": 10,
+  "runs_checked": 40,
+  "mismatches": [
+   {
+    "clip": "backchannel_quiet_1",
+    "arm": "silero_default",
+    "field": "premature_commit",
+    "csv": "(blank)",
+    "mine": "1",
+    "proof": "Log: turn_committed at t=6.880 (heard 'Mm.', reply 'unknown'), while event_segments_s ends at 7.343, so the commit came 463 ms before the caller's last sound. That reply was cancelled at 6.924 and never played. The same CSV row's cause text says 'replied before the caller finished', so the row disagrees with itself. The blank looks like a convention: premature_commit is filled only for the pause and control cases. The pass/fail verdict does not change."
+   },
+   {
+    "clip": "backchannel_noise_1",
+    "arm": "silero_default",
+    "field": "premature_commit",
+    "csv": "(blank)",
+    "mine": "1",
+    "proof": "Log: turn_committed at t=6.880 (heard 'Mm.', reply 'unknown'), 463 ms before the event ends at 7.343. That reply was cancelled at 6.944. The cause text says 'replied before the caller finished' but the field is blank. The verdict does not change."
+   },
+   {
+    "clip": "backchannel_quiet_1",
+    "arm": "silero_default",
+    "field": "cause (text)",
+    "csv": "replied before the caller finished",
+    "mine": "committed before the caller finished; the audible reply started 477 ms after the last sound",
+    "proof": "The early reply was cancelled at 6.924 before any audio. The only reply in 'said' starts at 7.820, after the event end at 7.343, and the right channel is all zeros from 6.336 to 7.820. The wording overstates what happened; the failure itself is real."
+   },
+   {
+    "clip": "backchannel_noise_1",
+    "arm": "silero_default",
+    "field": "cause (text)",
+    "csv": "replied before the caller finished",
+    "mine": "committed before the caller finished; the audible reply started 509 ms after the last sound",
+    "proof": "The early reply was cancelled at 6.944. The only played reply starts at 7.852, after the event end at 7.343, and the right channel is all zeros from 6.336 to 7.852."
+   }
+  ],
+  "problems": [
+   "No wrong pass/fail verdict found. first_time_pass, cut_latency_ms, reply_onset_ms, bookings, final_slot, agent_cut and replies match my scorer on all 30 scored runs. The 10 smart_turn runs are N/A in both the logs and the CSV.",
+   "The only numeric-field gap is premature_commit on variant 1 (quiet and noise) for silero_default. Either fill the field or state that it applies only to the pause and control cases, and change the cause text to 'committed', not 'replied'.",
+   "silero_tuned fails only backchannel_noise_4. The cut is real: turn_start at 9.664, 809 ms after onset and still inside the event (ends 9.721). The tuned config needs 0.7 s of speech at p>=0.9 with a 0.1 s gap allowed, so passes depend on how long the acknowledgment lasts. A longer or noisier mm-hm can flip the result, so 9/10 on 5 voices/variants is a thin margin.",
+   "The quiet and noise clips are the same 5 utterances (twin lag 0.00 ms, gain 0.990-1.006), so there are 5 independent acknowledgments, not 10.",
+   "The stereo recordings are rendered from the log by recording() in code/agent.py. Agreement between recording and log shows consistent rendering; it is not independent proof of live playback.",
+   "Agent reply start is commit time plus a fixed 0.3 s in all 11 silero runs that replied. The measured ASR time (239-1007 ms on the commits) is logged but not added to the timeline. No verdict in this case depends on it, but the spoken replies are timed optimistically."
+  ],
+  "evidence": "Passes/clips by my scorer: silero_default quiet 0/5, noise 0/5; silero_tuned quiet 5/5, noise 4/5 (noise_4 fails); atd quiet 5/5, noise 5/5; smart_turn N/A 5+5. All equal runs.csv. Cut latencies in ms for silero_default, variants 1-5: 34, 28, 25, 41, 36, the same in quiet and noise; silero_tuned noise_4: 809. How measured: my own script applied the rule to 'said', 'bookings' and 'final_slot' in the raw logs, with cut minus event_segments_s start.\nHashes: sha256 of all 10 wavs equals cases.json, runs.csv and all 40 logs.\nEvent timing: 10 ms RMS energy on the quiet clips puts the event within about 10 ms of event_segments_s at both ends. Noisy clips were cross-correlated with their quiet twin: lag 0.00 ms, event SNR 9.3-10.0 dB against 10 dB stated.\nStereo: the left channel is identical to the clip. The right channel equals the agent lines placed at the logged start/cut with zero residual in all 30 recordings. In all 11 cut runs the last non-zero sample is at the logged cut and the gap up to the reply is digital silence. The offer plays in full in all 19 uncut runs.\nTranscripts: every 'heard' in the 11 failing runs is 'Mm-hmm.', or 'Mm.' then 'Hmm' for variant 1. None names a time, so the 'unknown' line with no booking is the right choice.\nATD passes are not idle passes: on all 10 clips it logged 'silent', then 'speak', then 'backchannel' within about 0.7 s of the event end, with no turn_start.\nScript: audit_backchannel/a.py",
+  "not_checked": [
+   "Did not re-run the detectors or ASR, so logged VAD probabilities, ATD states and transcripts are taken as recorded; transcripts were judged from the text, not by listening.",
+   "For smart_turn, only confirmed that the logs carry an 'na' reason and the CSV is N/A; there is no behaviour to score. Did not look for smart_turn stereo recordings.",
+   "Did not independently verify the compute_ms columns or timing on this machine.",
+   "Did not check runs.csv columns outside the requested list, such as detector_ok, unnecessary_cut and friction_hidden_by_correct_slot.",
+   "In the noisy clips, event edges could not be found from energy alone (quiet onsets and tails sit under the noise); they rest on alignment with the quiet twin.",
+   "Read part of code/agent.py to understand reply timing; did not open or import score.py or tune.py. A grep listed config/frozen.json, which showed the tuned thresholds."
+  ]
+ },
+ {
+  "case": "correction",
+  "clips_checked": 10,
+  "runs_checked": 40,
+  "mismatches": [],
+  "problems": [
+   "No wrong verdicts found. The points below limit how the numbers can be read; they are not scoring errors.",
+   "reply_onset_ms is modelled, not measured end to end. code/agent.py adds a fixed 0.30 s budget (DOWNSTREAM_S) for ASR, reasoning and first audio, and logs the real ASR time without using it. Measured ASR alone took longer than 300 ms in 6/10 silero_default, 9/10 silero_tuned and 4/10 atd runs. The reply in the recording can therefore start before the logged ASR would have finished. Worst cases: atd correction_quiet_5 (asr_ms 2915, about 2615 ms short), silero_tuned correction_quiet_1 (asr_ms 1018, about 718 ms short), atd correction_quiet_1 (asr_ms 1142, about 509 ms short even when counted from the eager event). These may be one-off slow calls; I did not establish the cause. Pass/fail does not depend on this.",
+   "In 8 of 10 atd runs the reply starts at the same instant as turn_end (commit_delay_ms equals reply_onset_ms), because the 0.30 s budget is counted from the earlier 'eager' event. The other two (correction_noise_2 and correction_quiet_5) had no eager event and pay the full 300 ms after turn_end. The logged transcript, however, is made from audio up to turn_end, not up to the eager event, so the log does not show that the draft made at the eager event would have had the same words.",
+   "correction_noise_2 is heard as 'way after four.' in both silero arms ('Wait' misheard). It still contains 'after four', so book5 / 5 PM is supported, but the correction word itself was lost. atd heard 'Wait after four.' on the same clip.",
+   "silero_default cut latency is very small (9 to 92 ms) because it fires on the first 32 ms chunk that crosses its threshold. I checked the 9 ms case (correction_quiet_4): the chunk ending at 8.864 s holds only 9 ms of speech and scores p=0.51, just over the threshold. It is a real detection after the onset, but marginal, and it depends on where the chunk boundary falls. The same chunk in correction_noise_4 scores 0.44 and the cut comes at 41 ms.",
+   "premature_commit is blank in runs.csv for all 30 scored runs of this case. By my definition (a turn committed before the last sound of the event) the count is 0 of 30, so blank hides nothing, but it should be read as 'not scored here', not as a recorded 0.",
+   "The noise and quiet clips are paired: the same voice audio at the same position, with noise added. The 10 clips are therefore 5 distinct utterances, not 10 independent ones."
+  ],
+  "evidence": "Passes/clips by my own scorer: silero_default quiet 5/5, noise 5/5; silero_tuned quiet 5/5, noise 5/5; atd quiet 5/5, noise 5/5; smart_turn N/A on all 10 (5 quiet, 5 noise), with an 'na' log and N/A in runs.csv. So 30 scored runs and 10 N/A runs. All agree with runs.csv on first_time_pass, cut_latency_ms, reply_onset_ms, commit_delay_ms, replies, bookings and final_slot (ms fields within 1 ms).\nRanges (ms): cut latency silero_default 9-92, silero_tuned 697-1289, atd 855-1039; reply onset silero_default 424-515, silero_tuned 2156-2280, atd 900-1414.\nHow measured: a standalone script (audit_correction/audit.py) recomputed the verdicts from 'said' and the log events, and cross-checked the two against each other and against 'bookings'. I did not open code/score.py or code/tune.py; I did read agent.py, run.py, detectors.py and common.py to understand the clock.\n(1) sha256 of each wav equals cases.json, all four logs and runs.csv.\n(2) Quiet clips: 5 ms energy frames put the first sound within 5 ms of the label, and the last sound within 5 ms at -55 dBFS. Noise clips: cross-correlation with the quiet twin gives lag 0 samples and gain 0.99-1.01, the residual equals the noise level (about -33 dBFS), and event SNR is 9.6-9.9 dB.\n(3) Stereo, all 30 files: left equals the clip; right equals the agent wavs placed at the logged times to within 2 LSB. The offer runs to within 0.1 ms of the logged cut, the gap is digital silence, book5 starts at the logged reply (0.0 ms) and plays in full, uncut.\n(4) All 30 transcripts contain 'after four' or 'after 4', which supports book5 / 5 PM.\nExtra: a CPU replay of Silero on all 10 clips reproduced every logged probability in both silero arms (max difference 0.0000), so those logs do come from these clips.",
+  "not_checked": [
+   "Whisper transcripts were not re-run (GPU model). I checked that the logged text supports the reply, not that Whisper would produce that text again.",
+   "ATD detector outputs were not re-run (GPU model). The atd cut and turn-end times are taken from its logs; only their consistency with the events, 'said', the bookings and the stereo audio was verified.",
+   "I did not listen to the audio. That the caller really says 'Wait, after four' rests on the logged transcripts and the energy timing.",
+   "The stereo files are rendered from the logs by agent.py, not captured live. The stereo check proves that the rendering matches the log, not that a live system would cut at that moment.",
+   "The logged compute times (compute_ms, asr_ms) could not be verified independently.",
+   "Open-mode logs, other cases, and runs.csv columns outside the brief (for example detector_ok, friction_hidden_by_correct_slot, the compute_ms columns) were not audited.",
+   "I did not check whether the report page discloses the modelled 0.30 s budget, beyond one keyword search of code/template.html and code/page.py that returned nothing."
+  ]
+ },
+ {
+  "case": "nearby",
+  "clips_checked": 10,
+  "runs_checked": 40,
+  "mismatches": [],
+  "problems": [
+   "No verdict is wrong. This is a labelling inconsistency in runs.csv: all 10 silero_default nearby rows say 'replied before the caller finished' in the cause column, but premature_commit is blank in the same rows. The column is blank for every overlap case (nearby, backchannel, correction: 30 of 30 scored rows each), so blank looks like 'not applicable' by design. The same clash appears in 2 backchannel rows. Either fill the flag or drop the phrase.",
+   "That cause text is also factually off for this case. The caller says nothing during the agent's line; the only speech there is the nearby voice. In 4 of the 5 quiet clips the turn was committed after the nearby voice had stopped (dry_speech_end_s): quiet_1 +72 ms, quiet_2 +99 ms, quiet_4 +75 ms, quiet_5 +183 ms. It only counts as 'before finished' if the 0.45 s room tail in event_segments_s is included. quiet_3 committed 249 ms before dry end. All five noise clips had a commit before dry end; in noise_1 that commit was cancelled and the one that produced the reply came 40 ms after dry end.",
+   "Reading note, not an error: silero_default fails all 10, but the harm differs. All 5 quiet clips heard 'Make it six.' and wrongly booked 6 PM. All 5 noise clips were cut and got the 'unknown' reply, with no booking and the slot still 2 PM. The noise transcripts are wrong or empty ('Thank you.', '', 'Make it fresh.', \"I'm over it.\"), so the unchanged slot there comes from failed transcription, not from the detector ignoring the voice."
+  ],
+  "evidence": "Passes/clips from my own scorer. silero_default: quiet 0/5, noise 0/5. silero_tuned: quiet 5/5, noise 5/5. atd: quiet 5/5, noise 5/5. smart_turn: N/A on all 10 (log has only an 'na' note, scored fields I checked are blank in runs.csv, no call recording exists).\nMethod: pass = first agent line has no cut, nothing else said, no turn committed, no booking, final_slot 2 PM. I compared first_time_pass, cut_latency_ms, bookings, final_slot, replies, reply_onset_ms and heard with runs.csv for the 30 scored runs, and all agreed. No book5 reply occurred, so reply_onset_ms is correctly blank.\nsilero_default cut latency (ms), clips 1 to 5: quiet 34, 28, 57, 41, 36; noise 386, 92, 121, 73, 228. All equal the csv.\npremature_commit: csv is blank for all 30, so there was no value to compare. My own reading (any commit before the segment end, tail included) gives 1 for all 10 silero_default runs and 0 for the other 20.\n(1) sha256: recomputed from each wav; equals cases.json, the log and runs.csv in all 40 runs.\n(2) Segments: in quiet clips the sound starts within about 5 ms of the segment start and fades into the noise floor 2 to 50 ms after dry_speech_end_s (3 dB above floor, 10 ms frames); the rest of the segment is inaudible tail. In noise clips, cross-correlating with the quiet twin put the voice at exactly the listed start in all 5 (gain 0.98 to 1.06, peak 5.7 to 9.1 times the next best).\n(3) Stereo: left channel equals the wav exactly. Right channel equals the agent lines placed at the logged start and cut with zero difference in all 30 recordings. For the 10 cuts it is silent from cut to reply. For the 20 uncut runs it plays to the planned end with no gap over 0.6 s.\n(4) Transcripts: 'Make it six.' -> book6 (5 runs); the noise transcripts contain no time or change request -> unknown (5 runs). All are consistent with the rule in agent.py.\nExtra check on the passes: detector ticks run to the end of every clip and were in 'agent playing' state throughout the event. The mid-event ATD tick I read in each of the 10 clips was labelled third_party with probability 0.96 to 1.00, so those passes are not from a detector that was off.",
+  "not_checked": [
+   "Whether the logged 'heard' text is what the audio really says: I did not re-run Whisper (GPU) or listen to the clips.",
+   "Whether the detector outputs reproduce: I did not re-run Silero or ATD, so probabilities, labels and compute times are taken from the logs.",
+   "The stereo files are rendered by code/agent.py from the same logged start and cut times, not captured from a live device. A match shows the file and log agree; it is not independent proof of real-time behaviour.",
+   "The exact end of the voice in noise clips: it is buried in the noise, so I confirmed the start by correlation and took the end from the quiet twin.",
+   "Other runs.csv columns: detector_ok, unnecessary_cut, commit_delay_ms, wrong_or_extra_replies, slot_correct, background_slot_change, repeat_needed, friction_hidden_by_correct_slot and the compute_ms columns.",
+   "I read code/agent.py, run.py, make_cases.py and parts of common.py and detectors.py for context. I did not open score.py or tune.py. My scripts are in audit_nearby/ (a.py, b.py)."
+  ]
+ },
+ {
+  "case": "pause",
+  "clips_checked": 10,
+  "runs_checked": 40,
+  "mismatches": [],
+  "problems": [
+   "No verdict is wrong and all seven compared fields agree in all 40 rows. The items below are caveats on how to read the numbers.",
+   "reply_onset_ms is modelled, not measured end to end. code/agent.py uses a fixed 0.30 s budget (DOWNSTREAM_S in code/common.py) for ASR, reasoning and first audio, whatever ASR time was logged. Logged asr_ms alone is over 300 ms in 40 of 57 pause commits: silero_default 10/20, silero_tuned 10/10, smart_turn 15/15, atd 5/12. Usually the reply would have been about 15-180 ms later than logged.",
+   "Largest case: atd pause_quiet_2 has asr_ms=2791. The eager event is at 9.764 s, yet book5 starts at 10.405 s, about 2150 ms before that transcript could have been ready. The CSV reply_onset_ms of 1100 matches the log but was not achievable in real time in that run. The verdict is unaffected. smart_turn pause_quiet_1 is similar (asr_ms=2539, 'incomplete' reply about 2239 ms too early); its verdict is still fail because the turn was committed early.",
+   "The stereo recordings are not independent evidence. recording() in code/agent.py builds the right channel from the log's own 'said' list, so check (3) shows only that log and file agree, not that an agent audibly stopped in real time.",
+   "smart_turn pause_quiet_1, pause_noise_1 and pause_noise_2 end at 2 PM with 0 bookings because 'after four' was never registered as a turn. It fell mostly or fully under the agent's own early 'incomplete' line, when the gate needs 0.7 s of continuous speech (the phrase is 0.675 s in variant 1 and 0.745 s in variant 2). The gate reason is my inference from the code and timings. The runs fail anyway on the premature commit, but the lost booking comes partly from the gate copied from silero_tuned, not from the Smart Turn model alone.",
+   "The atd failures (pause_quiet_5, pause_noise_5) are real and not caused by slow compute. The log shows rule 'silence_timeout_turn_end' at audio time 8.975 s, before the last word ends at 9.521 s, so even zero compute time leaves the commit early. That tick is 123 ms after speech resumed at 8.852 s, so the result is close to the 320 ms chunk boundary.",
+   "In both atd failures the 'incomplete' line starts at 9.487/9.489 s, over the caller's last word, and is cut at 10.165/10.096 s. runs.csv leaves agent_cut and cut_latency_ms blank for this case, which is consistent with the agent being silent when the event starts, but the cut is not visible in the CSV.",
+   "silero_tuned passes 10/10 with a 1.9 s hangover, equal to the longest pause tested (1.9 s). The set does not show what happens with longer pauses, and the cost is a reply onset of about 2.2-2.3 s."
+  ],
+  "evidence": "Passes/clips from my own scorer, equal to runs.csv: silero_default quiet 0/5, noise 0/5; silero_tuned quiet 5/5, noise 5/5; smart_turn quiet 2/5 (pause_quiet_2, pause_quiet_4), noise 0/5; atd quiet 4/5, noise 4/5 (variant 5 fails in both).\nHow measured: verdicts were recomputed from raw log events and 'said' (commit time against last event end, reply lines, mock_booking events) and compared with runs.csv for first_time_pass, cut_latency_ms (blank in all 40, agent silent at event start), premature_commit, reply_onset_ms, bookings, final_slot and replies. 0 differences beyond 1 ms.\n(1) sha256 of all 10 wavs equals cases.json, all 40 logs and all 40 CSV rows.\n(2) Quiet clips, 10 ms RMS above -50 dBFS: measured segment edges are within about 10 ms of event_segments_s. Noisy clips: cross-correlating with the quiet twin gives gain 0.99-1.01 at lag 0 samples in every segment, with a residual near -33 dBFS (the declared noise level), so speech sits at the same times.\n(3) All 40 stereo files: left channel equals the clip wav; right-channel starts and ends/cuts are within 10 ms of the log; no sound after a logged cut, no unlogged agent audio, and no truncation where the log shows no cut.\n(4) 'heard' in the CSV equals the log in all 40. Every book5 transcript contains 'after four' or 'after 4'. Every 'incomplete' transcript has no time in it (including mishearings such as 'move it up', 'too?', 'down', and '...after...').\nScript: audit_pause/audit.py",
+  "not_checked": [
+   "Whether the transcripts are what Whisper really returns: ASR was not re-run (no GPU model allowed), so I checked only that each logged transcript supports the chosen reply.",
+   "Whether the detector events are reproducible: no detector (Silero, Smart Turn, ATD) was re-run.",
+   "Real-time behaviour of the agent audio, because the call recordings are generated from the log.",
+   "Segment edges in noisy clips from noisy energy alone: at 10 dB SNR soft edges are masked, so I relied on alignment with the quiet twin.",
+   "By-ear listening: that the words are 'Can you move it to' and 'after four' rests on the logged transcripts and the timings.",
+   "The 2 exploratory x_long_pause clips (8 logs): they are not in cases.json or runs.csv as case 'pause'.",
+   "The other runs.csv columns (commit_delay_ms, cause, friction_hidden_by_correct_slot, compute_ms and similar) were not independently recomputed.",
+   "code/score.py and code/tune.py were not opened, as instructed. I did read parts of code/agent.py, detectors.py, common.py, run.py and config/frozen.json to explain timings after my scoring was finished."
+  ]
+ },
+ {
+  "case": "control",
+  "clips_checked": 5,
+  "runs_checked": 20,
+  "mismatches": [],
+  "problems": [
+   "No verdict is wrong in this case. The items below are caveats, not score errors.",
+   "Reply timing is modelled, not measured. The agent starts its reply a fixed 0.300 s after commit (DOWNSTREAM_S in code/common.py), while the measured asr_ms in the logs is longer in 13 of the 15 non-ATD runs: silero_default clips 2,3,4,5 (496, 471, 340, 351 ms), silero_tuned all 5 (320, 388, 473, 408, 405), smart_turn clips 1,2,3,4 (457, 376, 433, 402). Their reply_onset_ms is therefore up to 196 ms shorter than that machine's real ASR alone would allow (worst: control_quiet_2 silero_default, CSV 475). asr_ms can also be a cache hit, so it is not a clean measure either. In ATD, the transcription ran only at turn_end but is treated as if it had started at the eager event. All 5 ATD eager events come after the caller's last sound and eager + asr_ms ends before turn_end, so this does not change any ATD number here. Pass/fail is unaffected.",
+   "The frozen hashes no longer match for some files: `shasum -c evidence/frozen_v2_before_rerun.sha256` fails for cases.json, config/cases_calib.json, config/cases_exploratory.json, code/oracle.py and code/score.py. cases.json was rewritten at 22:37:39, after the freeze (22:35:25) and after the control logs I sampled (22:23 to 22:35). I could not see what changed in it. For the control clips the wav hashes still match the logs, and the current segment times match the audio.",
+   "The ATD control logs (22:23 to 22:29) predate the v2 freeze and were not rerun, while the sampled logs of the other three arms are from about 22:35. code/detectors.py and code/run.py were edited at 22:27:51, during the ATD run. I found no sign of an effect on control, but the ATD rows cannot be tied to the v2 frozen code by timestamp.",
+   "The detector is told the agent is playing during the 0.3 s before the reply is audible: ticks have playing=true from commit, e.g. control_quiet_1 silero_default from 8.160 s, reply audible at 8.428 s. This is deliberate in code/agent.py and changes no control result, but the log's 'playing' flag is not the same as audible playback."
+  ],
+  "evidence": "Passes/clips, quiet: silero_default 5/5, silero_tuned 5/5, smart_turn 5/5, atd 5/5. Noise: 0 clips in this case by design, so no noise count. smart_turn is never N/A here (no overlap).\nMethod: my own scorer (audit_control/a.py) read the raw logs. The brief did not spell out the pause rule, so I used: exactly one reply after the event starts, it is book5 and uncut, no commit or reply before the caller's last sound, exactly one booking, final slot 5 PM. I compared 200 values with runs.csv (sha256, first_time_pass, cut_latency_ms, premature_commit, reply_onset_ms, bookings, final_slot, plus replies, heard, commit_delay_ms): 0 mismatches beyond 1 ms.\nreply_onset_ms, clips 1-5, mine = CSV: silero_default 475, 475, 516, 469, 519; silero_tuned 2267, 2267, 2276, 2261, 2279; smart_turn 565, 549, 610, 544, 577; atd 1160, 1128, 1068, 1294, 1257. cut_latency_ms is blank in all 20 rows, and no log has a cut.\nSha256: 5/5 wavs equal cases.json, all 20 logs and all 20 CSV rows.\nSegments: 5 ms energy frames above -55 dB put each event's start and end within 5 ms of event_segments_s on all 5 clips; the 0.3 s before and after each event is -57 dB or lower, against about -23 dB in the event.\nStereo: left channel correlates 1.0 with the wav in all 20 files. The right channel is active only during the logged ask and book5 lines (edges within 5 ms), both play to their full logged end, and the peak outside them is exactly 0.\nTranscripts: all 20 say 'Can you move it to after four?' or 'after 4?', which supports book5 / 5 PM.\nExtra check: I replayed detector compute time as a queue; no commit moves by more than 1 ms, so no hidden backlog flatters any arm.",
+  "not_checked": [
+   "Whether the 'heard' transcripts match the actual audio: I did not run a second ASR (no GPU model, no network) and did not listen. I only checked that the logged text supports the reply.",
+   "The exact written pass rule for 'pause': it was not in the brief, and I did not open code/score.py or code/tune.py. My reading of it is in the evidence.",
+   "Whether rerunning the detectors gives the same events: I scored the saved logs only.",
+   "What changed in cases.json, code/score.py and code/oracle.py after the v2 freeze.",
+   "Other CSV columns: detector_ok, agent_cut, unnecessary_cut, wrong_or_extra_replies, slot_correct, repeat_needed, friction_hidden_by_correct_slot, cause and compute_ms were not rescored.",
+   "Noise behaviour: there are no noisy control clips, so this case says nothing about it."
+  ]
+ }
+]
